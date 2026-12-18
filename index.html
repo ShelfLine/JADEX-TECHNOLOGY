@@ -42,6 +42,12 @@
   </script>
 
   <style>
+    /* Prevent horizontal scroll/overflow on all mobile browsers */
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     /* Custom subtle tech grid background */
     .bg-tech-grid {
       background-image:
@@ -291,6 +297,17 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Mobile-safe reveal animations (avoid horizontal shift on narrow phones) */
+    @media (max-width: 767px) {
+      .reveal-left,
+      .reveal-right {
+        transform: translateY(22px);
+      }
+      .animate-levitate {
+        animation: none;
+      }
+    }
+
     /* Respect Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -341,12 +358,12 @@
        ========================================================= -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
         <!-- Brand Logo (Custom SVG matching Jadex-Technology.jpg) -->
-        <a href="#home" class="flex items-center gap-3 group">
+        <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
           <!-- Tip: You can also replace this inline SVG with <img src="Jadex-Technology.jpg" alt="JADEX TECHNOLOGY" class="w-11 h-11 rounded-xl object-contain" /> when hosting locally -->
-          <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JADEX TECHNOLOGY Logo">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JADEX TECHNOLOGY Logo">
               <defs>
                 <linearGradient id="jadexLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#061539" />
@@ -360,11 +377,11 @@
               <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <div>
-            <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-jadex-navy leading-none">
+          <div class="min-w-0">
+            <div class="font-display font-extrabold text-base sm:text-xl tracking-tight text-jadex-navy leading-none truncate">
               JADEX <span class="text-jadex-cyan">TECHNOLOGY</span>
             </div>
-            <div class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5">
+            <div class="text-[9px] sm:text-[11px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5 truncate">
               Smart Campus &amp; IT Solutions
             </div>
           </div>
@@ -450,7 +467,7 @@
   <!-- =========================================================
        2. HERO SECTION (Interactive Canvas + Aurora + Typing)
        ========================================================= -->
-  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-gradient-to-b from-jadex-ice/80 via-white to-white bg-tech-grid overflow-hidden">
+  <section id="home" class="relative pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24 bg-gradient-to-b from-jadex-ice/80 via-white to-white bg-tech-grid overflow-hidden">
     <!-- Interactive Particle Network Canvas -->
     <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
 
@@ -468,9 +485,9 @@
             <span class="text-xs sm:text-sm font-semibold text-jadex-royal">Complete Digital &amp; IT Ecosystem for Schools &amp; Businesses</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-jadex-navy leading-[1.12] tracking-tight">
+          <h1 class="font-display font-extrabold text-[2rem] sm:text-5xl lg:text-[3.35rem] text-jadex-navy leading-[1.15] tracking-tight">
             Next-Gen Tech for
-            <span class="block mt-1 min-h-[1.2em]">
+            <span class="block mt-1 min-h-[1.25em]">
               <span id="typingText" class="bg-gradient-to-r from-jadex-royal via-jadex-cyan to-sky-500 bg-clip-text text-transparent">Smart Campuses</span><span class="typing-caret"></span>
             </span>
           </h1>
@@ -554,7 +571,7 @@
             </div>
 
             <!-- Dynamic Tab Content -->
-            <div id="heroTabContent" class="p-5 min-h-[250px]">
+            <div id="heroTabContent" class="p-4 sm:p-5 min-h-[240px]">
               <!-- Populated by JavaScript -->
             </div>
           </div>
@@ -603,41 +620,41 @@
   <!-- =========================================================
        3. FILTERABLE SOLUTIONS SHOWCASE (3D TILT CARDS)
        ========================================================= -->
-  <section id="solutions" class="py-20 lg:py-28 bg-white">
+  <section id="solutions" class="py-16 sm:py-20 lg:py-28 bg-white overflow-x-clip">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
         <div class="max-w-2xl">
           <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
             Our Core Solutions
           </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy tracking-tight">
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-jadex-navy tracking-tight">
             Unified Software &amp; Hardware Built for Modern Campuses
           </h2>
-          <p class="mt-3 text-slate-600 text-base">
+          <p class="mt-3 text-slate-600 text-sm sm:text-base">
             Filter our end-to-end capabilities—from cloud School ERP and web portals to AI surveillance, computer labs, and RFID biometrics.
           </p>
         </div>
 
         <!-- Category Filter Pills -->
-        <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/70 self-start lg:self-auto">
-          <button type="button" onclick="filterSolutions('all')" data-filter="all" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-jadex-navy text-white transition-all">
+        <div class="w-full sm:w-auto inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/70">
+          <button type="button" onclick="filterSolutions('all')" data-filter="all" class="sol-filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-jadex-navy text-white transition-all">
             All Solutions
           </button>
-          <button type="button" onclick="filterSolutions('software')" data-filter="software" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+          <button type="button" onclick="filterSolutions('software')" data-filter="software" class="sol-filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
             Software &amp; Web
           </button>
-          <button type="button" onclick="filterSolutions('hardware')" data-filter="hardware" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+          <button type="button" onclick="filterSolutions('hardware')" data-filter="hardware" class="sol-filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
             Security &amp; IT
           </button>
-          <button type="button" onclick="filterSolutions('smartid')" data-filter="smartid" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+          <button type="button" onclick="filterSolutions('smartid')" data-filter="smartid" class="sol-filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
             Smart ID
           </button>
         </div>
       </div>
 
       <!-- Dynamic 3D-Tilt Solutions Grid -->
-      <div id="solutionsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" style="perspective: 1200px;">
+      <div id="solutionsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7" style="perspective: 1200px;">
         <!-- Populated by JavaScript -->
       </div>
     </div>
@@ -646,38 +663,38 @@
   <!-- =========================================================
        4. SMART CAMPUS MOBILE APP INTERACTIVE HUB
        ========================================================= -->
-  <section id="mobile-app" class="py-20 lg:py-28 bg-gradient-to-b from-jadex-ice/60 via-white to-slate-50 border-y border-slate-200/60 overflow-hidden">
+  <section id="mobile-app" class="py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-jadex-ice/60 via-white to-slate-50 border-y border-slate-200/60 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
         <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
           JADEX Smart Campus App
         </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy tracking-tight">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-jadex-navy tracking-tight">
           One Mobile App for Parents, Teachers &amp; Management
         </h2>
-        <p class="mt-3 text-slate-600 text-base">
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
           Tap any feature below to preview how JADEX keeps your entire institution connected in real time on Android &amp; iOS.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left: 8 Interactive Feature Selector Cards -->
-        <div class="lg:col-span-7 reveal-left">
-          <div id="appFeatureGrid" class="grid sm:grid-cols-2 gap-4">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Feature Selector Cards (Below Phone on Mobile, Left on Desktop) -->
+        <div class="lg:col-span-7 order-2 lg:order-1 reveal-left">
+          <div id="appFeatureGrid" class="grid grid-cols-2 gap-2.5 sm:gap-4">
             <!-- Populated by JavaScript -->
           </div>
         </div>
 
-        <!-- Right: Levitating Smartphone Live Preview -->
-        <div class="lg:col-span-5 flex justify-center reveal-right">
-          <div class="relative animate-levitate">
+        <!-- Smartphone Live Preview (Top on Mobile so users see instant updates, Right on Desktop) -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center reveal-right">
+          <div class="relative animate-levitate w-full max-w-[295px] sm:max-w-[320px]">
             <!-- Soft Glow Behind Phone -->
             <div class="absolute inset-0 bg-gradient-to-tr from-jadex-royal/25 to-jadex-cyan/30 blur-3xl rounded-full scale-90 -z-10"></div>
 
             <!-- Phone Frame -->
-            <div class="w-[300px] sm:w-[320px] bg-jadex-navy rounded-[2.8rem] p-3 shadow-2xl border-4 border-slate-800 relative">
+            <div class="w-full bg-jadex-navy rounded-[2.6rem] sm:rounded-[2.8rem] p-2.5 sm:p-3 shadow-2xl border-4 border-slate-800 relative">
               <!-- Dynamic Island / Notch -->
-              <div class="w-28 h-6 bg-slate-950 rounded-full mx-auto absolute top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2">
+              <div class="w-24 sm:w-28 h-5 sm:h-6 bg-slate-950 rounded-full mx-auto absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-slate-800"></span>
                 <span class="w-10 h-1.5 rounded-full bg-slate-800"></span>
               </div>
@@ -689,9 +706,9 @@
               </div>
 
               <!-- Screen Inner -->
-              <div class="bg-slate-50 rounded-[2.2rem] overflow-hidden min-h-[500px] flex flex-col">
+              <div class="bg-slate-50 rounded-[2rem] sm:rounded-[2.2rem] overflow-hidden min-h-[410px] sm:min-h-[480px] flex flex-col">
                 <!-- App Top Header -->
-                <div class="bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan pt-11 pb-5 px-5 text-white">
+                <div class="bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan pt-10 sm:pt-11 pb-4 sm:pb-5 px-4 sm:px-5 text-white">
                   <div class="flex items-center justify-between text-[10px] text-sky-200 mb-3">
                     <span>9:41 AM</span>
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span>
@@ -782,7 +799,7 @@
   <!-- =========================================================
        6. 4-STEP DEPLOYMENT PROCESS TIMELINE
        ========================================================= -->
-  <section id="process" class="py-20 lg:py-28 bg-white">
+  <section id="process" class="py-16 sm:py-20 lg:py-28 bg-white overflow-x-clip">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-16 reveal">
         <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
@@ -873,18 +890,18 @@
   <!-- =========================================================
        8. CONTACT & DEMO REQUEST SECTION
        ========================================================= -->
-  <section id="contact" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70">
+  <section id="contact" class="py-16 sm:py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70 overflow-x-clip">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <!-- Contact Info Left -->
         <div class="lg:col-span-5 reveal-left">
           <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
             Get In Touch
           </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-jadex-navy">
             Let’s Build Your Smart Digital Ecosystem
           </h2>
-          <p class="mt-4 text-slate-600 text-base leading-relaxed">
+          <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Have a question about our School ERP, CCTV installation, PC labs, or Smart ID systems? Reach out to our team for a quick response.
           </p>
 
@@ -893,9 +910,11 @@
               <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-phone"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Call / WhatsApp</div>
-                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">+91 80807 67966</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5 break-words">
+                  <a href="tel:+918080767966" class="hover:text-jadex-cyan transition-colors">+91 80807 67966</a>
+                </div>
               </div>
             </div>
 
@@ -903,9 +922,21 @@
               <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-royal flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-envelope"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Us</div>
-                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">jagdishmoolya12345@gmail.com</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5 break-all">
+                  <a href="mailto:jagdishmoolya12345@gmail.com" class="hover:text-jadex-cyan transition-colors">jagdishmoolya12345@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-royal flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Us</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5 break-all">contact@jadextechnology.com</div>
               </div>
             </div>
 
@@ -913,9 +944,9 @@
               <div class="w-11 h-11 rounded-xl bg-jadex-ice text-emerald-600 flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-location-dot"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Office Location</div>
-                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">Tech Park, Mumbai, Maharashtra, India</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5 break-words">Tech Park, Mumbai, Maharashtra, India</div>
               </div>
             </div>
           </div>
@@ -923,7 +954,7 @@
 
         <!-- Contact Form Right -->
         <div class="lg:col-span-7 reveal-right">
-          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80">
+          <div class="bg-white rounded-3xl p-5 sm:p-10 shadow-xl border border-slate-200/80">
             <h3 class="font-display font-bold text-2xl text-jadex-navy">Request a Free Demo / Quotation</h3>
             <p class="text-sm text-slate-500 mt-1">Fill out the details below and our solution specialist will contact you within 2 hours.</p>
 
@@ -1033,8 +1064,8 @@
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Connect With Us</h4>
           <ul class="space-y-3 text-sm">
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-sky-400"></i> +91 80807 67966</li>
-            <li class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-sky-400"></i> jagdishmoolya12345@gmail.com</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-sky-400"></i> <a href="tel:+918080767966" class="hover:text-sky-400 transition-colors">+91 80807 67966</a></li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-sky-400 shrink-0"></i> <a href="mailto:jagdishmoolya12345@gmail.com" class="hover:text-sky-400 transition-colors break-all">jagdishmoolya12345@gmail.com</a></li>
             <li class="flex items-center gap-2.5"><i class="fa-solid fa-clock text-sky-400"></i> Mon – Sat: 9:00 AM – 7:00 PM</li>
           </ul>
         </div>
@@ -1052,8 +1083,8 @@
        ========================================================= -->
   <!-- Solution Details Modal -->
   <div id="solutionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-jadex-navy/70 backdrop-blur-sm">
-    <div class="modal-spring bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-      <button type="button" onclick="closeSolutionModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+    <div class="modal-spring bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeSolutionModal()" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div id="solutionModalBody"></div>
@@ -1062,8 +1093,8 @@
 
   <!-- Book a Demo Modal -->
   <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-jadex-navy/70 backdrop-blur-sm">
-    <div class="modal-spring bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-      <button type="button" onclick="closeDemoModal()" aria-label="Close demo modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+    <div class="modal-spring bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeDemoModal()" aria-label="Close demo modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="mb-5">
@@ -1092,12 +1123,12 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="bg-jadex-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+  <div id="toast" class="fixed bottom-4 left-4 right-20 sm:right-auto sm:bottom-6 sm:left-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-jadex-navy text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
       <div id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
         <i class="fa-solid fa-check"></i>
       </div>
-      <div>
+      <div class="min-w-0">
         <div id="toastTitle" class="font-bold text-sm">Request Received!</div>
         <div id="toastMsg" class="text-xs text-slate-300">Our team will reach out shortly.</div>
       </div>
@@ -1105,11 +1136,11 @@
   </div>
 
   <!-- Floating Quick-Action Controls (WhatsApp + Back-to-Top) -->
-  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
-    <button id="backToTopBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-11 h-11 rounded-full bg-jadex-navy text-white shadow-xl border border-slate-700 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-jadex-cyan">
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <button id="backToTopBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-jadex-navy text-white shadow-xl border border-slate-700 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-jadex-cyan">
       <i class="fa-solid fa-arrow-up text-sm"></i>
     </button>
-    <a href="https://wa.me/919876543210?text=Hello%20JADEX%20TECHNOLOGY%2C%20I%20would%20like%20to%20book%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 wa-pulse">
+    <a href="https://wa.me/918080767966?text=Hello%20JADEX%20TECHNOLOGY%2C%20I%20would%20like%20to%20book%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 wa-pulse">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
   </div>
@@ -1124,24 +1155,24 @@
     const heroDashboardData = {
       erp: `
         <div class="phone-fade space-y-4">
-          <div class="grid grid-cols-3 gap-3">
-            <div class="p-3.5 rounded-2xl bg-jadex-ice border border-sky-100">
-              <div class="text-[11px] font-semibold text-slate-500">Total Students</div>
-              <div class="font-display font-extrabold text-xl text-jadex-navy mt-1">1,480</div>
-              <div class="text-[11px] font-semibold text-emerald-600 mt-0.5"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+12% YoY</div>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="p-2.5 sm:p-3.5 rounded-2xl bg-jadex-ice border border-sky-100">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Students</div>
+              <div class="font-display font-extrabold text-base sm:text-xl text-jadex-navy mt-1">1,480</div>
+              <div class="text-[10px] sm:text-[11px] font-semibold text-emerald-600 mt-0.5"><i class="fa-solid fa-arrow-trend-up mr-0.5"></i>+12%</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <div class="text-[11px] font-semibold text-slate-500">Active Staff</div>
-              <div class="font-display font-extrabold text-xl text-jadex-navy mt-1">94</div>
-              <div class="text-[11px] font-semibold text-jadex-cyan mt-0.5">100% Synced</div>
+            <div class="p-2.5 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Staff</div>
+              <div class="font-display font-extrabold text-base sm:text-xl text-jadex-navy mt-1">94</div>
+              <div class="text-[10px] sm:text-[11px] font-semibold text-jadex-cyan mt-0.5">Synced</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <div class="text-[11px] font-semibold text-slate-500">Admissions</div>
-              <div class="font-display font-extrabold text-xl text-jadex-navy mt-1">215</div>
-              <div class="text-[11px] font-semibold text-amber-600 mt-0.5">Open Batch</div>
+            <div class="p-2.5 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Admissions</div>
+              <div class="font-display font-extrabold text-base sm:text-xl text-jadex-navy mt-1">215</div>
+              <div class="text-[10px] sm:text-[11px] font-semibold text-amber-600 mt-0.5">Open</div>
             </div>
           </div>
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80">
             <div class="flex items-center justify-between text-xs font-bold text-jadex-navy mb-3">
               <span>Monthly ERP Activity</span>
               <span class="text-jadex-cyan">86% Automated</span>
@@ -1158,9 +1189,9 @@
       `,
       fees: `
         <div class="phone-fade space-y-4">
-          <div class="grid grid-cols-2 gap-3 items-center">
-            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
-              <svg class="w-14 h-14 -rotate-90 shrink-0" viewBox="0 0 80 80">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
+              <svg class="w-12 h-12 sm:w-14 sm:h-14 -rotate-90 shrink-0" viewBox="0 0 80 80">
                 <circle cx="40" cy="40" r="34" fill="none" stroke="#d1fae5" stroke-width="7"></circle>
                 <circle cx="40" cy="40" r="34" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" class="ring-anim" style="--ring-offset: 12;"></circle>
               </svg>
@@ -1169,28 +1200,28 @@
                 <div class="font-display font-extrabold text-xl text-emerald-700">96.4%</div>
               </div>
             </div>
-            <div class="p-4 rounded-2xl bg-jadex-ice border border-sky-100">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-jadex-ice border border-sky-100">
               <div class="text-xs font-semibold text-slate-600">Fee Collection (Q3)</div>
               <div class="font-display font-extrabold text-2xl text-jadex-navy mt-1">&#8377;18.4L</div>
               <div class="text-[11px] text-jadex-cyan font-semibold mt-0.5">92% Collected Online</div>
             </div>
           </div>
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
-            <div class="flex items-center justify-between text-xs">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
               <span class="font-semibold text-slate-700"><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>UPI &amp; NetBanking Gateway</span>
-              <span class="font-bold text-emerald-600">Active</span>
+              <span class="font-bold text-emerald-600 shrink-0">Active</span>
             </div>
-            <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center justify-between gap-2 text-xs">
               <span class="font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-500 mr-1.5"></i>Automated Fee Reminders</span>
-              <span class="font-bold text-jadex-cyan">Sent (142)</span>
+              <span class="font-bold text-jadex-cyan shrink-0">Sent (142)</span>
             </div>
           </div>
         </div>
       `,
       security: `
         <div class="phone-fade space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-2xl bg-jadex-navy text-white">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-jadex-navy text-white">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-300">IP CCTV Cameras</span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
@@ -1198,13 +1229,13 @@
               <div class="font-display font-extrabold text-2xl mt-1">32 / 32</div>
               <div class="text-[11px] text-sky-300 mt-0.5">NVR Recording • Mobile View</div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <div class="text-xs font-semibold text-slate-500">Computer Lab PCs</div>
               <div class="font-display font-extrabold text-2xl text-jadex-navy mt-1">45 Online</div>
               <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">Gigabit LAN Healthy</div>
             </div>
           </div>
-          <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80">
             <div class="flex items-center justify-between text-xs font-bold text-jadex-navy mb-2">
               <span>Campus IT Health Score</span>
               <span class="text-emerald-600">99.9% Optimal</span>
@@ -1303,7 +1334,7 @@
       const filtered = filter === 'all' ? solutionsList : solutionsList.filter(s => s.category === filter);
 
       grid.innerHTML = filtered.map((sol, idx) => `
-        <div class="tilt-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:border-jadex-cyan/40 hover:shadow-xl flex flex-col justify-between phone-fade" style="animation-delay: ${idx * 60}ms;">
+        <div class="tilt-card bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-soft hover:border-jadex-cyan/40 hover:shadow-xl flex flex-col justify-between phone-fade" style="animation-delay: ${idx * 60}ms;">
           <div>
             <div class="card-icon-bounce w-14 h-14 rounded-2xl bg-gradient-to-br ${sol.color} text-white flex items-center justify-center text-2xl shadow-md mb-6">
               <i class="fa-solid ${sol.icon}"></i>
@@ -1570,13 +1601,13 @@
       const grid = document.getElementById('appFeatureGrid');
       if (!grid) return;
       grid.innerHTML = appFeatures.map(f => `
-        <button type="button" onclick="selectAppFeature('${f.id}')" data-app-feat="${f.id}" class="app-feat-btn text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-jadex-cyan hover:shadow-md transition-all flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-lg shrink-0">
+        <button type="button" onclick="selectAppFeature('${f.id}')" data-app-feat="${f.id}" class="app-feat-btn text-left p-3 sm:p-4 rounded-2xl border border-slate-200 bg-white hover:border-jadex-cyan hover:shadow-md transition-all flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-base sm:text-lg shrink-0">
             <i class="fa-solid ${f.icon}"></i>
           </div>
-          <div>
-            <div class="font-display font-bold text-sm text-jadex-navy">${f.title}</div>
-            <div class="text-xs text-slate-500">${f.subtitle}</div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-xs sm:text-sm text-jadex-navy truncate">${f.title}</div>
+            <div class="text-[10px] sm:text-xs text-slate-500 truncate">${f.subtitle}</div>
           </div>
         </button>
       `).join('');
@@ -1858,6 +1889,7 @@
     }
 
     function attachTiltEffect() {
+      if (!window.matchMedia('(hover: hover)').matches) return;
       const cards = document.querySelectorAll('.tilt-card');
       cards.forEach(card => {
         if (card.dataset.tiltBound === 'true') return;
