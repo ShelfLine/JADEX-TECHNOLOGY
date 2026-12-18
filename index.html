@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JADEX TECHNOLOGY | Smart Campus, Educational ERP & Complete IT Solutions</title>
-  <meta name="description" content="JADEX TECHNOLOGY delivers all-in-one School Management ERP, Custom Websites, CCTV & Surveillance, PC Lab Setup, and Smart ID & Biometric solutions." />
+  <title>JADEX TECHNOLOGY | Smart Campus ERP, Security &amp; IT Solutions</title>
+  <meta name="description" content="JADEX TECHNOLOGY provides complete Smart Campus ERP, responsive websites, AI CCTV surveillance, computer lab setups, and RFID Smart ID &amp; biometric solutions." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Font Awesome 6 Icons -->
+  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Tailwind CSS CDN -->
@@ -22,24 +22,22 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
             jadex: {
-              navy: '#081438',
-              dark: '#0f172a',
+              navy: '#061539',
               royal: '#0a2e7a',
               cyan: '#0096d6',
-              sky: '#0ea5e9',
-              ice: '#f0f9ff',
-            }
+              ice: '#eef7fc',
+            },
           },
           boxShadow: {
-            'soft': '0 10px 40px -10px rgba(8, 20, 56, 0.08)',
-            'glow': '0 0 30px rgba(0, 150, 214, 0.25)',
-          }
-        }
-      }
+            soft: '0 10px 30px -10px rgba(6, 21, 57, 0.08)',
+            glow: '0 10px 30px -5px rgba(0, 150, 214, 0.45)',
+          },
+        },
+      },
     };
   </script>
 
@@ -52,263 +50,466 @@
       background-size: 40px 40px;
     }
 
-    /* Smooth scroll reveal animations */
+    /* 1. Branded Preloader Animations */
+    #preloader {
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    }
+    #preloader.preloader-hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes logoDrawPulse {
+      0% { stroke-dashoffset: 180; opacity: 0.2; transform: scale(0.92); }
+      60% { stroke-dashoffset: 0; opacity: 1; transform: scale(1.04); }
+      100% { stroke-dashoffset: 0; opacity: 1; transform: scale(1); }
+    }
+    .preloader-svg path {
+      stroke-dasharray: 180;
+      animation: logoDrawPulse 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 2. Aurora Drifting Blobs */
+    @keyframes auroraDriftA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-40px, 30px) scale(1.12); }
+    }
+    @keyframes auroraDriftB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.15); }
+    }
+    .animate-aurora-a { animation: auroraDriftA 12s ease-in-out infinite; }
+    .animate-aurora-b { animation: auroraDriftB 14s ease-in-out infinite; }
+
+    /* 3. Typing Cursor */
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #0096d6;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: blinkCaret 0.8s infinite;
+    }
+
+    /* 4. Staggered Scroll-Reveal System */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
       transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.visible {
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible,
+    .reveal-scale.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate(0, 0) scale(1);
     }
 
-    /* Floating subtle animation for hero badges */
+    /* 5. Floating & Levitating Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-10px); }
     }
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
+    .animate-float { animation: floatSlow 4.8s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatSlow 5.8s ease-in-out 1.4s infinite; }
+    .animate-levitate { animation: floatSlow 6s ease-in-out infinite; }
+
+    /* 6. Infinite Seamless Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
-    .animate-float-delayed {
-      animation: floatSlow 6s ease-in-out 1.5s infinite;
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
     }
 
-    /* Phone screen transition */
+    /* 7. Primary CTA Shimmer & Ripple */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.45);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* 8. Navbar Animated Underline */
+    .nav-link-anim {
+      position: relative;
+    }
+    .nav-link-anim::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0a2e7a, #0096d6);
+      transition: width 0.28s ease;
+    }
+    .nav-link-anim:hover::after {
+      width: 100%;
+    }
+
+    /* 9. 3D Tilt Card & Spotlight Glow */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 150, 214, 0.14), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+    .tilt-card:hover .card-icon-bounce {
+      animation: iconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes iconPop {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(-6deg); }
+      100% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    /* 10. Dashboard Bar Growth & Ring Animation */
+    @keyframes barGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .bar-anim {
+      transform-origin: bottom;
+      animation: barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ringDraw {
+      from { stroke-dashoffset: 220; }
+      to { stroke-dashoffset: var(--ring-offset, 30); }
+    }
+    .ring-anim {
+      stroke-dasharray: 220;
+      animation: ringDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 11. Phone Screen Transition & In-Phone Notification */
     .phone-fade {
-      animation: phoneFadeIn 0.35s ease-out forwards;
+      animation: phoneFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes phoneFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
     }
+    @keyframes phoneToastSlide {
+      0% { opacity: 0; transform: translate(-50%, -18px); }
+      12%, 85% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -14px); }
+    }
+    .phone-toast-anim {
+      animation: phoneToastSlide 2.6s ease forwards;
+    }
+
+    /* 12. Spring Modal Entrance */
+    @keyframes modalSpring {
+      0% { opacity: 0; transform: scale(0.9) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-spring {
+      animation: modalSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Pulsing Halo for Metric Icons & WhatsApp */
+    @keyframes haloPulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      70% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .halo-pulse { animation: haloPulse 2.4s infinite; }
+
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.2s infinite; }
 
     /* Hide scrollbar for horizontal pills on mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-left, .reveal-right, .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-jadex-cyan/20 selection:text-jadex-navy overflow-x-hidden">
 
   <!-- =========================================================
+       0. BRANDED SPLASH PRELOADER & TOP SCROLL PROGRESS BAR
+       ========================================================= -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-jadex-navy flex flex-col items-center justify-center">
+    <div class="flex flex-col items-center gap-4">
+      <svg class="w-20 h-20 preloader-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jadex Loading">
+        <defs>
+          <linearGradient id="jadexPreloaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="50%" stop-color="#0096d6" />
+            <stop offset="100%" stop-color="#1d4ed8" />
+          </linearGradient>
+        </defs>
+        <path d="M 33 19 L 50 36 L 67 19" stroke="url(#jadexPreloaderGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 33 81 L 50 64 L 67 81" stroke="url(#jadexPreloaderGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 19 33 L 36 50 L 19 67" stroke="url(#jadexPreloaderGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexPreloaderGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="font-display font-extrabold text-xl tracking-widest text-white">
+        JADEX <span class="text-sky-400">TECHNOLOGY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed 3px Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-jadex-royal via-jadex-cyan to-sky-400 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- =========================================================
        1. STICKY GLASSMORPHISM NAVBAR
        ========================================================= -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-lg border-b border-slate-200/70">
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-
-        <!-- Brand Logo & Wordmark -->
-        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-          <!--
-            OPTIONAL LOCAL LOGO REPLACEMENT:
-            When hosting locally with your image file, you can replace the <svg> below with:
-            <img src="Jadex-Technology.jpg" alt="Jadex Technology Logo" class="w-11 h-11 object-contain rounded-lg" />
-          -->
-          <svg class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jadex Technology Logo">
-            <defs>
-              <radialGradient id="jadexLogoGradNav" cx="50%" cy="50%" r="55%" fx="50%" fy="50%">
-                <stop offset="15%" stop-color="#0096d6" />
-                <stop offset="55%" stop-color="#0a2e7a" />
-                <stop offset="100%" stop-color="#081438" />
-              </radialGradient>
-              <mask id="jadexHollowMaskNav">
-                <rect width="100" height="100" fill="white" />
-                <!-- Hollow inner channels for the 4 chevrons -->
-                <path d="M 33 19 L 50 36 L 67 19" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 33 81 L 50 64 L 67 81" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 19 33 L 36 50 L 19 67" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 81 33 L 64 50 L 81 67" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              </mask>
-            </defs>
-            <g mask="url(#jadexHollowMaskNav)">
-              <!-- Top Chevron -->
-              <path d="M 33 19 L 50 36 L 67 19" stroke="url(#jadexLogoGradNav)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Bottom Chevron -->
-              <path d="M 33 81 L 50 64 L 67 81" stroke="url(#jadexLogoGradNav)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Left Chevron -->
-              <path d="M 19 33 L 36 50 L 19 67" stroke="url(#jadexLogoGradNav)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Right Chevron -->
-              <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexLogoGradNav)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-          </svg>
-          <div class="flex flex-col">
-            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-jadex-navy leading-none">
+        <!-- Brand Logo (Custom SVG matching Jadex-Technology.jpg) -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <!-- Tip: You can also replace this inline SVG with <img src="Jadex-Technology.jpg" alt="JADEX TECHNOLOGY" class="w-11 h-11 rounded-xl object-contain" /> when hosting locally -->
+          <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JADEX TECHNOLOGY Logo">
+              <defs>
+                <linearGradient id="jadexLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#061539" />
+                  <stop offset="50%" stop-color="#0a2e7a" />
+                  <stop offset="100%" stop-color="#0096d6" />
+                </linearGradient>
+              </defs>
+              <path d="M 33 19 L 50 36 L 67 19" stroke="url(#jadexLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 33 81 L 50 64 L 67 81" stroke="url(#jadexLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 19 33 L 36 50 L 19 67" stroke="url(#jadexLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-jadex-navy leading-none">
               JADEX <span class="text-jadex-cyan">TECHNOLOGY</span>
-            </span>
-            <span class="text-[11px] font-medium text-slate-500 tracking-wide mt-0.5">
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5">
               Smart Campus &amp; IT Solutions
-            </span>
+            </div>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-7">
-          <a href="#home" class="text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Home</a>
+          <a href="#home" class="nav-link-anim text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Home</a>
 
           <!-- Solutions Mega-Dropdown -->
           <div class="relative group">
-            <button type="button" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors py-2">
+            <button type="button" class="nav-link-anim flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors py-2">
               <span>Solutions</span>
-              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
             </button>
-            <!-- Mega Dropdown Panel -->
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[560px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-              <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 grid grid-cols-2 gap-3">
-                <a href="#solutions" onclick="openSolutionModal('erp')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-jadex-cyan/10 text-jadex-cyan flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                  </div>
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[460px]">
+              <div class="bg-white rounded-2xl shadow-2xl border border-slate-200/80 p-4 grid grid-cols-2 gap-2">
+                <a href="#solutions" onclick="filterSolutions('software')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-jadex-royal/10 text-jadex-royal flex items-center justify-center shrink-0"><i class="fa-solid fa-graduation-cap"></i></div>
                   <div>
-                    <div class="text-sm font-bold text-jadex-navy">School Management ERP</div>
-                    <div class="text-xs text-slate-500 mt-0.5">Admissions, Fees, Exams &amp; Portals</div>
+                    <div class="text-xs font-bold text-jadex-navy">School ERP</div>
+                    <div class="text-[11px] text-slate-500">Cloud campus automation</div>
                   </div>
                 </a>
-                <a href="#solutions" onclick="openSolutionModal('erp')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-jadex-royal/10 text-jadex-royal flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-building-columns"></i>
-                  </div>
+                <a href="#solutions" onclick="filterSolutions('software')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-jadex-cyan/10 text-jadex-cyan flex items-center justify-center shrink-0"><i class="fa-solid fa-globe"></i></div>
                   <div>
-                    <div class="text-sm font-bold text-jadex-navy">College ERP Suite</div>
-                    <div class="text-xs text-slate-500 mt-0.5">Campus Automation &amp; Academics</div>
+                    <div class="text-xs font-bold text-jadex-navy">Websites &amp; Portals</div>
+                    <div class="text-[11px] text-slate-500">Modern SEO-ready design</div>
                   </div>
                 </a>
-                <a href="#solutions" onclick="openSolutionModal('website')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-globe"></i>
-                  </div>
+                <a href="#solutions" onclick="filterSolutions('hardware')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-video"></i></div>
                   <div>
-                    <div class="text-sm font-bold text-jadex-navy">Website Development</div>
-                    <div class="text-xs text-slate-500 mt-0.5">Modern Institutional &amp; Business Sites</div>
+                    <div class="text-xs font-bold text-jadex-navy">CCTV &amp; Security</div>
+                    <div class="text-[11px] text-slate-500">AI IP cameras &amp; NVR</div>
                   </div>
                 </a>
-                <a href="#solutions" onclick="openSolutionModal('cctv')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-video"></i>
-                  </div>
+                <a href="#solutions" onclick="filterSolutions('smartid')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-id-card"></i></div>
                   <div>
-                    <div class="text-sm font-bold text-jadex-navy">CCTV &amp; Surveillance</div>
-                    <div class="text-xs text-slate-500 mt-0.5">IP/HD Cameras &amp; Mobile Live View</div>
-                  </div>
-                </a>
-                <a href="#solutions" onclick="openSolutionModal('pclab')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-desktop"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-jadex-navy">PC &amp; Lab Setup</div>
-                    <div class="text-xs text-slate-500 mt-0.5">Workstations, Networking &amp; AMC</div>
-                  </div>
-                </a>
-                <a href="#solutions" onclick="openSolutionModal('idcards')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-jadex-ice transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-id-card"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-jadex-navy">Smart ID Cards &amp; Biometrics</div>
-                    <div class="text-xs text-slate-500 mt-0.5">RFID Cards &amp; Attendance Sync</div>
+                    <div class="text-xs font-bold text-jadex-navy">Smart ID &amp; Biometric</div>
+                    <div class="text-[11px] text-slate-500">RFID &amp; instant alerts</div>
                   </div>
                 </a>
               </div>
             </div>
           </div>
 
-          <a href="#mobile-app" class="text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Mobile App</a>
-          <a href="#solutions" class="text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Features</a>
-          <a href="#process" class="text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Process</a>
-          <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Contact</a>
+          <a href="#mobile-app" class="nav-link-anim text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Mobile App</a>
+          <a href="#solutions" class="nav-link-anim text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Features</a>
+          <a href="#process" class="nav-link-anim text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Process</a>
+          <a href="#contact" class="nav-link-anim text-sm font-semibold text-slate-700 hover:text-jadex-cyan transition-colors">Contact</a>
         </nav>
 
         <!-- Right CTA & Mobile Menu Toggle -->
         <div class="flex items-center gap-3">
-          <button type="button" onclick="openDemoModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all duration-300 active:scale-95">
+          <button type="button" onclick="openDemoModal()" class="btn-shimmer ripple-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all duration-300 active:scale-95">
             <span>Book a Demo</span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
 
-          <!-- Mobile Hamburger Button -->
-          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-jadex-navy hover:bg-slate-100 transition-colors">
-            <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden w-11 h-11 rounded-xl border border-slate-200 text-jadex-navy flex items-center justify-center hover:bg-jadex-ice transition-colors">
+            <i class="fa-solid fa-bars text-lg"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-slate-200 shadow-xl">
-      <div class="px-4 pt-3 pb-6 space-y-1">
-        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Home</a>
-        <a href="#solutions" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Solutions &amp; Services</a>
-        <a href="#mobile-app" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Smart Mobile App</a>
-        <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">How It Works</a>
-        <a href="#testimonials" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Client Stories</a>
-        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Contact Us</a>
-        <div class="pt-3">
-          <button type="button" onclick="openDemoModal()" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan shadow-md">
-            <i class="fa-solid fa-calendar-check"></i>
-            <span>Book a Free Demo</span>
-          </button>
-        </div>
-      </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Home</a>
+      <a href="#solutions" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Our Solutions</a>
+      <a href="#mobile-app" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Mobile App</a>
+      <a href="#process" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">How We Deploy</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jadex-ice hover:text-jadex-cyan">Contact Us</a>
+      <button type="button" onclick="openDemoModal()" class="w-full mt-2 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan">
+        Book a Free Demo
+      </button>
     </div>
   </header>
 
   <!-- =========================================================
-       2. HERO SECTION
+       2. HERO SECTION (Interactive Canvas + Aurora + Typing)
        ========================================================= -->
-  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-b from-jadex-ice/70 via-white to-white bg-tech-grid overflow-hidden">
-    <!-- Decorative Soft Gradient Orbs -->
-    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-jadex-cyan/15 blur-3xl"></div>
-    <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-jadex-royal/10 blur-3xl"></div>
+  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-gradient-to-b from-jadex-ice/80 via-white to-white bg-tech-grid overflow-hidden">
+    <!-- Interactive Particle Network Canvas -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Drifting Glowing Aurora Gradient Blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-jadex-cyan/20 blur-3xl animate-aurora-a"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-jadex-royal/15 blur-3xl animate-aurora-b"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
         <!-- Left Column: Copy & CTAs -->
-        <div class="lg:col-span-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-jadex-cyan/25 shadow-sm mb-6">
-            <span class="w-2 h-2 rounded-full bg-jadex-cyan animate-pulse"></span>
+        <div class="lg:col-span-6 text-center lg:text-left reveal-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur border border-jadex-cyan/25 shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-jadex-cyan animate-ping"></span>
             <span class="text-xs sm:text-sm font-semibold text-jadex-royal">Complete Digital &amp; IT Ecosystem for Schools &amp; Businesses</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-jadex-navy leading-[1.12] tracking-tight">
-            Transforming Education &amp; Workspaces with
-            <span class="bg-gradient-to-r from-jadex-royal via-jadex-cyan to-sky-500 bg-clip-text text-transparent">Smart Technology.</span>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-jadex-navy leading-[1.12] tracking-tight">
+            Next-Gen Tech for
+            <span class="block mt-1 min-h-[1.2em]">
+              <span id="typingText" class="bg-gradient-to-r from-jadex-royal via-jadex-cyan to-sky-500 bg-clip-text text-transparent">Smart Campuses</span><span class="typing-caret"></span>
+            </span>
           </h1>
 
-          <p class="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
             From cloud-powered <strong>School Management ERP</strong> and responsive websites to enterprise <strong>CCTV surveillance</strong>, <strong>PC computer labs</strong>, and <strong>RFID Smart ID &amp; biometric</strong> systems — JADEX TECHNOLOGY powers your entire digital campus under one roof.
           </p>
 
           <!-- Dual CTAs -->
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan shadow-lg hover:shadow-glow transition-all duration-300 active:scale-95">
+            <button type="button" onclick="openDemoModal()" class="btn-shimmer ripple-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan shadow-lg hover:shadow-glow transition-all duration-300 active:scale-95">
               <span>Book a Free Demo</span>
               <i class="fa-solid fa-arrow-right text-sm"></i>
             </button>
-            <a href="#solutions" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-jadex-navy bg-white border-2 border-slate-200 hover:border-jadex-cyan hover:text-jadex-cyan transition-all duration-300">
+            <a href="#solutions" class="ripple-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-jadex-navy bg-white border-2 border-slate-200 hover:border-jadex-cyan hover:text-jadex-cyan transition-all duration-300">
               <span>Explore Solutions</span>
               <i class="fa-solid fa-layer-group text-sm"></i>
             </a>
           </div>
 
-          <!-- Quick Trust Highlights -->
-          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-jadex-cyan"></i> Cloud &amp; On-Premise</span>
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-jadex-cyan"></i> 100% Customizable</span>
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-jadex-cyan"></i> End-to-End Hardware &amp; Software</span>
+          <!-- Mini Trust Strip -->
+          <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-slate-600">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Free On-Site Audit</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Cloud + Hardware Bundle</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> 24×7 Local Support</span>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Campus & IT Dashboard Preview Card -->
-        <div class="lg:col-span-6 relative">
+        <!-- Right Column: Interactive 3D-Tilt Campus & IT Dashboard Preview Card -->
+        <div class="lg:col-span-6 relative reveal-right" style="perspective: 1100px;">
           <!-- Floating Glass Badge Top-Right -->
           <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-slate-100 absolute -top-5 -right-3 z-20 animate-float">
             <div class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
               <i class="fa-solid fa-shield-halved text-sm"></i>
             </div>
             <div>
-              <div class="text-xs font-bold text-jadex-navy">99.9% Uptime</div>
+              <div class="text-xs font-bold text-jadex-navy flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>99.9% Uptime
+              </div>
               <div class="text-[11px] text-slate-500">Live Campus Sync</div>
             </div>
           </div>
@@ -324,8 +525,8 @@
             </div>
           </div>
 
-          <!-- Main Dashboard Card -->
-          <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
+          <!-- Main 3D-Tilt Dashboard Card -->
+          <div id="heroDashboardCard" class="tilt-card bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
             <!-- Window Top Bar -->
             <div class="bg-jadex-navy px-5 py-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -334,461 +535,434 @@
                 <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
                 <span class="ml-2 text-xs font-medium text-slate-300">jadex-campus-os.cloud</span>
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-jadex-cyan/20 text-sky-300">Live Preview</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>Live Preview
+              </span>
             </div>
 
             <!-- Interactive Dashboard Tabs -->
-            <div class="p-4 bg-slate-50 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="switchHeroTab('erp')" id="heroTab-erp" class="hero-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-jadex-navy text-white shadow-sm transition-all">
+            <div class="px-5 pt-4 pb-2 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="switchHeroTab('erp')" data-hero-tab="erp" class="hero-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-jadex-navy text-white transition-all whitespace-nowrap">
                 <i class="fa-solid fa-chart-pie mr-1.5"></i>School ERP Overview
               </button>
-              <button type="button" onclick="switchHeroTab('fees')" id="heroTab-fees" class="hero-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-jadex-cyan transition-all">
+              <button type="button" onclick="switchHeroTab('fees')" data-hero-tab="fees" class="hero-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                 <i class="fa-solid fa-indian-rupee-sign mr-1.5"></i>Attendance &amp; Fees
               </button>
-              <button type="button" onclick="switchHeroTab('security')" id="heroTab-security" class="hero-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-jadex-cyan transition-all">
+              <button type="button" onclick="switchHeroTab('security')" data-hero-tab="security" class="hero-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                 <i class="fa-solid fa-video mr-1.5"></i>Security &amp; IT Status
               </button>
             </div>
 
-            <!-- Dynamic Tab Content Container -->
-            <div id="heroDashboardContent" class="p-5 sm:p-6 min-h-[290px]">
-              <!-- Populated by JS on load & tab click -->
+            <!-- Dynamic Tab Content -->
+            <div id="heroTabContent" class="p-5 min-h-[250px]">
+              <!-- Populated by JavaScript -->
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       3. TRUST & METRICS BAR (Animated Counters)
+       2B. INFINITE CAPABILITY MARQUEE
        ========================================================= -->
-  <section id="metrics" class="bg-jadex-navy text-white py-12 relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0096d6_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-        <div class="p-2">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400">
-            <span class="counter" data-target="100">0</span>+
-          </div>
-          <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Institutions &amp; Clients</div>
-        </div>
-        <div class="p-2">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400">
-            <span class="counter" data-target="99.9" data-decimals="1">0</span>%
-          </div>
-          <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">System Uptime</div>
-        </div>
-        <div class="p-2">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400">
-            <span class="counter" data-target="70">0</span>%
-          </div>
-          <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Less Admin Workload</div>
-        </div>
-        <div class="p-2">
-          <div class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400">
-            24×7
-          </div>
-          <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Dedicated Support</div>
-        </div>
+  <div class="py-4 bg-jadex-navy border-y border-slate-800 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-semibold text-sky-100/90 tracking-wide">
+      <div class="flex items-center gap-10 shrink-0 pr-10">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-sky-400"></i> Cloud School ERP</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-globe text-sky-400"></i> Institutional Websites</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-video text-emerald-400"></i> AI IP CCTV Surveillance</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-desktop text-sky-400"></i> Turnkey Computer Labs</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-id-card text-amber-400"></i> RFID Smart ID &amp; Biometrics</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-indian-rupee-sign text-emerald-400"></i> UPI Fee Gateway &amp; WhatsApp Alerts</span>
+        <span class="text-slate-600">&bull;</span>
+      </div>
+      <!-- Duplicate track for seamless infinite loop -->
+      <div class="flex items-center gap-10 shrink-0 pr-10" aria-hidden="true">
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-sky-400"></i> Cloud School ERP</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-globe text-sky-400"></i> Institutional Websites</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-video text-emerald-400"></i> AI IP CCTV Surveillance</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-desktop text-sky-400"></i> Turnkey Computer Labs</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-id-card text-amber-400"></i> RFID Smart ID &amp; Biometrics</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="flex items-center gap-2.5"><i class="fa-solid fa-indian-rupee-sign text-emerald-400"></i> UPI Fee Gateway &amp; WhatsApp Alerts</span>
+        <span class="text-slate-600">&bull;</span>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- =========================================================
-       4. "OUR BEST SOLUTIONS" GRID (Products & Services)
+       3. FILTERABLE SOLUTIONS SHOWCASE (3D TILT CARDS)
        ========================================================= -->
-  <section id="solutions" class="py-20 lg:py-28 bg-slate-50">
+  <section id="solutions" class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto reveal">
-        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
-          Our Best Solutions
-        </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
-          End-to-End Smart Campus &amp; IT Infrastructure
-        </h2>
-        <p class="mt-4 text-slate-600 text-base sm:text-lg">
-          Everything your school, college, or enterprise needs — seamlessly integrated, expertly deployed, and backed by reliable local support.
-        </p>
-
-        <!-- Filter Pills -->
-        <div class="mt-8 inline-flex flex-wrap justify-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
-          <button type="button" onclick="filterSolutions('all')" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-jadex-navy text-white transition-all" data-filter="all">All Solutions</button>
-          <button type="button" onclick="filterSolutions('software')" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all" data-filter="software">Software &amp; Web</button>
-          <button type="button" onclick="filterSolutions('hardware')" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all" data-filter="hardware">Hardware &amp; Security</button>
-        </div>
-      </div>
-
-      <!-- 6-Card Solutions Grid -->
-      <div id="solutionsGrid" class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Cards rendered dynamically via JS for clean modal integration -->
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       5. SMART CAMPUS MOBILE APP & FEATURE HUB
-       ========================================================= -->
-  <section id="mobile-app" class="py-20 lg:py-28 bg-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-royal/10 text-jadex-royal mb-3">
-          Smart Campus Mobile App
-        </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
-          Your Entire Institution in Your Pocket
-        </h2>
-        <p class="mt-4 text-slate-600 text-base sm:text-lg">
-          Click any module below to preview how parents, teachers, and administrators experience JADEX Smart Campus in real time.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Side: Interactive CSS Smartphone Mockup -->
-        <div class="lg:col-span-5 flex justify-center reveal">
-          <div class="relative w-[300px] sm:w-[320px] bg-jadex-navy rounded-[3rem] p-3.5 shadow-2xl border-[6px] border-slate-800">
-            <!-- Phone Notch -->
-            <div class="absolute top-3.5 left-1/2 -translate-x-1/2 w-28 h-6 bg-jadex-navy rounded-b-2xl z-20 flex items-center justify-center gap-2">
-              <span class="w-10 h-1 rounded-full bg-slate-700"></span>
-              <span class="w-2 h-2 rounded-full bg-slate-700"></span>
-            </div>
-
-            <!-- Phone Screen -->
-            <div class="bg-slate-50 rounded-[2.25rem] overflow-hidden h-[560px] flex flex-col relative">
-              <!-- Status Bar -->
-              <div class="bg-gradient-to-r from-jadex-navy to-jadex-royal text-white px-6 pt-3 pb-5">
-                <div class="flex items-center justify-between text-[11px] font-medium text-slate-200 mb-4">
-                  <span>9:41</span>
-                  <div class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-signal"></i>
-                    <i class="fa-solid fa-wifi"></i>
-                    <i class="fa-solid fa-battery-full"></i>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="text-[11px] text-sky-300 font-semibold">JADEX SMART CAMPUS</div>
-                    <div id="phoneHeaderTitle" class="font-display font-bold text-lg leading-tight mt-0.5">Online Fees</div>
-                  </div>
-                  <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-sky-300">
-                    <i id="phoneHeaderIcon" class="fa-solid fa-indian-rupee-sign"></i>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Dynamic Phone Body -->
-              <div id="phoneScreenBody" class="p-4 flex-1 overflow-y-auto space-y-3">
-                <!-- Populated dynamically by JS -->
-              </div>
-
-              <!-- Phone Bottom Nav Bar -->
-              <div class="bg-white border-t border-slate-200 px-6 py-3 flex items-center justify-between text-slate-400 text-sm">
-                <i class="fa-solid fa-house text-jadex-cyan"></i>
-                <i class="fa-solid fa-calendar-days"></i>
-                <i class="fa-solid fa-bell"></i>
-                <i class="fa-solid fa-user"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Side: Clickable Feature Pills / Cards -->
-        <div class="lg:col-span-7 reveal">
-          <div class="grid sm:grid-cols-2 gap-4" id="appFeatureGrid">
-            <!-- Feature cards populated dynamically by JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       6. "HOW IT WORKS" 4-STEP WORKFLOW
-       ========================================================= -->
-  <section id="process" class="py-20 lg:py-28 bg-gradient-to-b from-jadex-ice/60 to-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
-          Our Process
-        </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
-          Seamless Implementation in 4 Simple Steps
-        </h2>
-        <p class="mt-4 text-slate-600 text-base sm:text-lg">
-          We handle everything from initial site audit and hardware installation to software onboarding and long-term maintenance.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-        <!-- Step 01 -->
-        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-display font-extrabold text-3xl text-jadex-cyan/30">01</span>
-            <div class="w-12 h-12 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-xl">
-              <i class="fa-solid fa-magnifying-glass-chart"></i>
-            </div>
-          </div>
-          <h3 class="font-display font-bold text-lg text-jadex-navy">Discovery &amp; Site Audit</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            We assess your institutional workflows, campus layout, networking, and security requirements to craft a tailored roadmap.
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
+            Our Core Solutions
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy tracking-tight">
+            Unified Software &amp; Hardware Built for Modern Campuses
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Filter our end-to-end capabilities—from cloud School ERP and web portals to AI surveillance, computer labs, and RFID biometrics.
           </p>
         </div>
 
-        <!-- Step 02 -->
-        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-display font-extrabold text-3xl text-jadex-cyan/30">02</span>
-            <div class="w-12 h-12 rounded-xl bg-jadex-ice text-jadex-royal flex items-center justify-center text-xl">
-              <i class="fa-solid fa-screwdriver-wrench"></i>
-            </div>
-          </div>
-          <h3 class="font-display font-bold text-lg text-jadex-navy">Custom Design &amp; Setup</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            We configure your ERP modules, build your website, and install CCTV cameras, biometric devices, and PC labs cleanly.
-          </p>
-        </div>
-
-        <!-- Step 03 -->
-        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-display font-extrabold text-3xl text-jadex-cyan/30">03</span>
-            <div class="w-12 h-12 rounded-xl bg-jadex-ice text-sky-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-chalkboard-user"></i>
-            </div>
-          </div>
-          <h3 class="font-display font-bold text-lg text-jadex-navy">Deployment &amp; Training</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            Smooth go-live with complete data migration, hands-on staff training, and parent onboarding guides for zero friction.
-          </p>
-        </div>
-
-        <!-- Step 04 -->
-        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:-translate-y-1 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <span class="font-display font-extrabold text-3xl text-jadex-cyan/30">04</span>
-            <div class="w-12 h-12 rounded-xl bg-jadex-ice text-emerald-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-headset"></i>
-            </div>
-          </div>
-          <h3 class="font-display font-bold text-lg text-jadex-navy">24×7 Support &amp; AMC</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            Dedicated remote and on-site technical support, regular cloud backups, and proactive hardware maintenance year-round.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       7. TESTIMONIALS / CLIENT STORIES
-       ========================================================= -->
-  <section id="testimonials" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
-          Client Stories
-        </span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
-          Trusted by Educators &amp; Business Leaders
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-7">
-        <!-- Testimonial 1 -->
-        <div class="reveal bg-slate-50 rounded-2xl p-7 border border-slate-200/70 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              "JADEX TECHNOLOGY completely modernized our school. Fee collection, biometric attendance, and parent SMS alerts now run effortlessly, saving our admin staff hours every single day."
-            </p>
-          </div>
-          <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-200/80">
-            <div class="w-11 h-11 rounded-full bg-jadex-navy text-white font-display font-bold flex items-center justify-center">RS</div>
-            <div>
-              <div class="font-bold text-sm text-jadex-navy">Dr. Rajesh Sharma</div>
-              <div class="text-xs text-slate-500">Principal, Bright Future High School</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="reveal bg-slate-50 rounded-2xl p-7 border border-slate-200/70 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              "Their team set up our 40-system computer lab, structured networking, and 32 IP CCTV cameras ahead of schedule. Having one reliable partner for both ERP and hardware is a huge advantage."
-            </p>
-          </div>
-          <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-200/80">
-            <div class="w-11 h-11 rounded-full bg-jadex-cyan text-white font-display font-bold flex items-center justify-center">PM</div>
-            <div>
-              <div class="font-bold text-sm text-jadex-navy">Priya Menon</div>
-              <div class="text-xs text-slate-500">Administrator, Horizon Junior College</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="reveal bg-slate-50 rounded-2xl p-7 border border-slate-200/70 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              "From designing our fast, SEO-ready corporate website to installing office surveillance and RFID access control, JADEX TECHNOLOGY delivered top-notch quality and responsive 24×7 support."
-            </p>
-          </div>
-          <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-200/80">
-            <div class="w-11 h-11 rounded-full bg-jadex-royal text-white font-display font-bold flex items-center justify-center">AK</div>
-            <div>
-              <div class="font-bold text-sm text-jadex-navy">Amit Kulkarni</div>
-              <div class="text-xs text-slate-500">Director, Apex Logistics &amp; Enterprises</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       8. CTA BANNER + CONTACT & DEMO SECTION
-       ========================================================= -->
-  <section id="contact" class="py-20 lg:py-28 bg-slate-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Top CTA Banner -->
-      <div class="reveal rounded-3xl bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan p-8 sm:p-12 text-white shadow-2xl mb-16 relative overflow-hidden">
-        <div class="absolute right-0 top-0 w-72 h-72 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-          <div class="max-w-2xl">
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl">
-              Ready to Upgrade Your Campus or Workplace?
-            </h2>
-            <p class="mt-3 text-sky-100 text-sm sm:text-base">
-              Schedule a personalized live demo or request a custom quotation for ERP software, website development, CCTV, or PC lab setup.
-            </p>
-          </div>
-          <button type="button" onclick="openDemoModal()" class="shrink-0 px-7 py-4 rounded-xl bg-white text-jadex-navy font-bold text-sm sm:text-base hover:bg-jadex-ice shadow-lg transition-all active:scale-95">
-            Schedule Free Consultation <i class="fa-solid fa-arrow-right ml-1.5"></i>
+        <!-- Category Filter Pills -->
+        <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/70 self-start lg:self-auto">
+          <button type="button" onclick="filterSolutions('all')" data-filter="all" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-jadex-navy text-white transition-all">
+            All Solutions
+          </button>
+          <button type="button" onclick="filterSolutions('software')" data-filter="software" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+            Software &amp; Web
+          </button>
+          <button type="button" onclick="filterSolutions('hardware')" data-filter="hardware" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+            Security &amp; IT
+          </button>
+          <button type="button" onclick="filterSolutions('smartid')" data-filter="smartid" class="sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all">
+            Smart ID
           </button>
         </div>
       </div>
 
-      <!-- Contact Info + Interactive Quotation Form -->
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        <!-- Left Side: Contact Details -->
-        <div class="lg:col-span-5 space-y-6 reveal">
-          <div>
-            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
-              Get In Touch
-            </span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-jadex-navy">
-              Let’s Build Your Smart Ecosystem
-            </h3>
-            <p class="mt-3 text-slate-600 text-sm sm:text-base">
-              Have questions about pricing, custom modules, or on-site installation? Reach out to our team directly.
-            </p>
+      <!-- Dynamic 3D-Tilt Solutions Grid -->
+      <div id="solutionsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" style="perspective: 1200px;">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SMART CAMPUS MOBILE APP INTERACTIVE HUB
+       ========================================================= -->
+  <section id="mobile-app" class="py-20 lg:py-28 bg-gradient-to-b from-jadex-ice/60 via-white to-slate-50 border-y border-slate-200/60 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
+          JADEX Smart Campus App
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy tracking-tight">
+          One Mobile App for Parents, Teachers &amp; Management
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Tap any feature below to preview how JADEX keeps your entire institution connected in real time on Android &amp; iOS.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left: 8 Interactive Feature Selector Cards -->
+        <div class="lg:col-span-7 reveal-left">
+          <div id="appFeatureGrid" class="grid sm:grid-cols-2 gap-4">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Right: Levitating Smartphone Live Preview -->
+        <div class="lg:col-span-5 flex justify-center reveal-right">
+          <div class="relative animate-levitate">
+            <!-- Soft Glow Behind Phone -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-jadex-royal/25 to-jadex-cyan/30 blur-3xl rounded-full scale-90 -z-10"></div>
+
+            <!-- Phone Frame -->
+            <div class="w-[300px] sm:w-[320px] bg-jadex-navy rounded-[2.8rem] p-3 shadow-2xl border-4 border-slate-800 relative">
+              <!-- Dynamic Island / Notch -->
+              <div class="w-28 h-6 bg-slate-950 rounded-full mx-auto absolute top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                <span class="w-10 h-1.5 rounded-full bg-slate-800"></span>
+              </div>
+
+              <!-- Live In-Phone Sync Notification Toast -->
+              <div id="phoneLiveToast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-30 w-[86%] bg-jadex-navy/95 backdrop-blur-md text-white px-3.5 py-2 rounded-2xl shadow-xl border border-sky-400/30 flex items-center gap-2 text-[11px] font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+                <span id="phoneLiveToastText" class="truncate">Live Synced</span>
+              </div>
+
+              <!-- Screen Inner -->
+              <div class="bg-slate-50 rounded-[2.2rem] overflow-hidden min-h-[500px] flex flex-col">
+                <!-- App Top Header -->
+                <div class="bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan pt-11 pb-5 px-5 text-white">
+                  <div class="flex items-center justify-between text-[10px] text-sky-200 mb-3">
+                    <span>9:41 AM</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-lg">
+                      <i id="phoneHeaderIcon" class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wider text-sky-200 font-semibold">JADEX Campus App</div>
+                      <div id="phoneHeaderTitle" class="font-display font-bold text-base leading-tight">Smart Attendance</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic App Screen Content -->
+                <div id="phoneScreenBody" class="p-4 flex-1">
+                  <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Bottom App Navigation Bar -->
+                <div class="px-6 py-3 bg-white border-t border-slate-200/80 flex items-center justify-between text-slate-400 text-sm">
+                  <i class="fa-solid fa-house text-jadex-cyan"></i>
+                  <i class="fa-solid fa-calendar-check"></i>
+                  <i class="fa-solid fa-bell"></i>
+                  <i class="fa-solid fa-user"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. ANIMATED IMPACT METRICS BAR
+       ========================================================= -->
+  <section id="metrics" class="py-16 bg-jadex-navy text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute -left-20 top-0 w-72 h-72 rounded-full bg-jadex-cyan/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-0 w-72 h-72 rounded-full bg-jadex-royal/30 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="reveal-scale">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mx-auto mb-3 halo-pulse">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <span class="counter" data-target="120">0</span>+
+          </div>
+          <div class="text-xs sm:text-sm text-sky-200/80 font-medium mt-1">Campuses &amp; Offices Powered</div>
+        </div>
+
+        <div class="reveal-scale" style="transition-delay: 80ms;">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mx-auto mb-3 halo-pulse">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <span class="counter" data-target="85">0</span>K+
+          </div>
+          <div class="text-xs sm:text-sm text-sky-200/80 font-medium mt-1">Active Students &amp; Parents</div>
+        </div>
+
+        <div class="reveal-scale" style="transition-delay: 160ms;">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mx-auto mb-3 halo-pulse">
+            <i class="fa-solid fa-server"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <span class="counter" data-target="99.9" data-decimals="1">0</span>%
+          </div>
+          <div class="text-xs sm:text-sm text-sky-200/80 font-medium mt-1">Cloud Uptime Guarantee</div>
+        </div>
+
+        <div class="reveal-scale" style="transition-delay: 240ms;">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mx-auto mb-3 halo-pulse">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <span class="counter" data-target="24">0</span>&times;7
+          </div>
+          <div class="text-xs sm:text-sm text-sky-200/80 font-medium mt-1">Dedicated Local Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. 4-STEP DEPLOYMENT PROCESS TIMELINE
+       ========================================================= -->
+  <section id="process" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
+          How We Deploy
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy tracking-tight">
+          Go Live in 4 Simple, Hassle-Free Steps
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Our engineers handle everything from on-site campus inspection and hardware cabling to cloud migration and staff training.
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Animated Connecting Line (Desktop) -->
+        <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-1 bg-slate-100 rounded-full overflow-hidden">
+          <div id="processProgressLine" class="h-full w-0 bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan transition-all duration-1000 ease-out"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <!-- Step 1 -->
+          <div class="reveal text-center group">
+            <div class="w-20 h-20 rounded-3xl bg-white border-2 border-jadex-cyan/30 shadow-soft flex items-center justify-center mx-auto mb-5 group-hover:border-jadex-cyan group-hover:-translate-y-1 transition-all relative">
+              <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-jadex-navy text-white text-xs font-bold flex items-center justify-center shadow">01</span>
+              <i class="fa-solid fa-clipboard-check text-2xl text-jadex-royal"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-jadex-navy">Free Site Audit</h3>
+            <p class="mt-2 text-sm text-slate-600">We inspect your campus, ERP workflows, CCTV blind spots, and lab networking needs.</p>
           </div>
 
-          <div class="space-y-4">
-            <!-- Editable Email -->
+          <!-- Step 2 -->
+          <div class="reveal text-center group" style="transition-delay: 100ms;">
+            <div class="w-20 h-20 rounded-3xl bg-white border-2 border-jadex-cyan/30 shadow-soft flex items-center justify-center mx-auto mb-5 group-hover:border-jadex-cyan group-hover:-translate-y-1 transition-all relative">
+              <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-jadex-royal text-white text-xs font-bold flex items-center justify-center shadow">02</span>
+              <i class="fa-solid fa-sliders text-2xl text-jadex-cyan"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-jadex-navy">Custom Setup</h3>
+            <p class="mt-2 text-sm text-slate-600">We configure your branded School ERP, website, hardware bill of materials, and Smart IDs.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal text-center group" style="transition-delay: 200ms;">
+            <div class="w-20 h-20 rounded-3xl bg-white border-2 border-jadex-cyan/30 shadow-soft flex items-center justify-center mx-auto mb-5 group-hover:border-jadex-cyan group-hover:-translate-y-1 transition-all relative">
+              <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-jadex-cyan text-white text-xs font-bold flex items-center justify-center shadow">03</span>
+              <i class="fa-solid fa-chalkboard-user text-2xl text-emerald-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-jadex-navy">Install &amp; Train</h3>
+            <p class="mt-2 text-sm text-slate-600">Clean on-site installation of cameras, labs, and biometrics with hands-on staff training.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal text-center group" style="transition-delay: 300ms;">
+            <div class="w-20 h-20 rounded-3xl bg-white border-2 border-jadex-cyan/30 shadow-soft flex items-center justify-center mx-auto mb-5 group-hover:border-jadex-cyan group-hover:-translate-y-1 transition-all relative">
+              <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shadow">04</span>
+              <i class="fa-solid fa-rocket text-2xl text-amber-500"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-jadex-navy">Go Live &amp; AMC</h3>
+            <p class="mt-2 text-sm text-slate-600">Launch smoothly with priority WhatsApp/call support, cloud updates, and annual maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CONSULTATION CTA BANNER
+       ========================================================= -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- CTA Banner -->
+      <div class="reveal rounded-3xl bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+          <div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Ready to Modernize Your Campus or Office?</h3>
+            <p class="mt-2 text-sky-100 text-sm sm:text-base max-w-2xl">
+              Book a free personalized demo and receive a custom software + hardware quotation tailored to your institution.
+            </p>
+          </div>
+          <button type="button" onclick="openDemoModal()" class="btn-shimmer ripple-btn shrink-0 px-7 py-4 rounded-xl bg-white text-jadex-navy font-bold text-sm sm:text-base hover:bg-jadex-ice shadow-lg transition-all active:scale-95">
+            Schedule Free Consultation <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CONTACT & DEMO REQUEST SECTION
+       ========================================================= -->
+  <section id="contact" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <!-- Contact Info Left -->
+        <div class="lg:col-span-5 reveal-left">
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-3">
+            Get In Touch
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jadex-navy">
+            Let’s Build Your Smart Digital Ecosystem
+          </h2>
+          <p class="mt-4 text-slate-600 text-base leading-relaxed">
+            Have a question about our School ERP, CCTV installation, PC labs, or Smart ID systems? Reach out to our team for a quick response.
+          </p>
+
+          <div class="mt-8 space-y-4">
             <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-envelope text-lg"></i>
+              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Call / WhatsApp</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">+91 98765 43210</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-royal flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-envelope"></i>
               </div>
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Us</div>
-                <a href="jagdishmoolya12345@gmail.com" class="text-sm sm:text-base font-semibold text-jadex-navy hover:text-jadex-cyan transition-colors">
-                  jagdishmoolya12345@gmail.com
-                </a>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">contact@jadextechnology.com</div>
               </div>
             </div>
 
-            <!-- Editable Phone -->
             <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-royal flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-phone text-lg"></i>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Call / Sales Desk</div>
-                <a href="tel:+919876543210" class="text-sm sm:text-base font-semibold text-jadex-navy hover:text-jadex-cyan transition-colors">
-                  +91 80807 67966
-                </a>
-              </div>
-            </div>
-
-            <!-- Editable Location -->
-            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-sky-600 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-location-dot text-lg"></i>
+              <div class="w-11 h-11 rounded-xl bg-jadex-ice text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
               </div>
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Office Location</div>
-                <div class="text-sm sm:text-base font-semibold text-jadex-navy">
-                  Mumbai Metropolitan Region, Maharashtra, India
-                </div>
-                <div class="text-xs text-slate-500 mt-0.5">Mon – Sat: 10:00 AM – 05:00 PM IST</div>
+                <div class="font-bold text-jadex-navy text-sm sm:text-base mt-0.5">Tech Park, Mumbai, Maharashtra, India</div>
               </div>
             </div>
           </div>
-
-          <!-- Quick WhatsApp Button -->
-          <a href="https://wa.me/919876543210?text=Hello%20JADEX%20TECHNOLOGY%2C%20I%20would%20like%20to%20book%20a%20demo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition-all">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
-            <span>Chat on WhatsApp</span>
-          </a>
         </div>
 
-        <!-- Right Side: Interactive Request Demo / Quotation Form -->
-        <div class="lg:col-span-7 reveal">
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-jadex-navy">Request a Free Demo / Quotation</h3>
-            <p class="text-sm text-slate-500 mt-1 mb-6">Fill out the details below and our solution specialist will contact you within 2 business hours.</p>
+        <!-- Contact Form Right -->
+        <div class="lg:col-span-7 reveal-right">
+          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80">
+            <h3 class="font-display font-bold text-2xl text-jadex-navy">Request a Free Demo / Quotation</h3>
+            <p class="text-sm text-slate-500 mt-1">Fill out the details below and our solution specialist will contact you within 2 hours.</p>
 
-            <form id="contactForm" class="space-y-4" novalidate>
+            <form id="contactForm" class="mt-6 space-y-5" novalidate>
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="cName" class="block text-xs font-bold text-slate-700 mb-1.5">Institution / Company Name *</label>
-                  <input type="text" id="cName" required placeholder="e.g., St. Xavier's High School" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 transition-all" />
+                  <label for="cName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                  <input id="cName" type="text" required placeholder="e.g. Rajesh Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 outline-none text-sm transition-all" />
                 </div>
                 <div>
-                  <label for="cService" class="block text-xs font-bold text-slate-700 mb-1.5">Select Service *</label>
-                  <select id="cService" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 transition-all">
-                    <option value="School Management ERP">School Management ERP</option>
-                    <option value="College ERP Suite">College ERP Suite</option>
-                    <option value="Website Development">Website Development</option>
-                    <option value="CCTV & Surveillance Setup">CCTV &amp; Surveillance Setup</option>
-                    <option value="PC & Computer Lab Setup">PC &amp; Computer Lab Setup</option>
-                    <option value="Smart ID Cards & Biometrics">Smart ID Cards &amp; Biometrics</option>
-                    <option value="Payment & Communication Suite">Payment &amp; Communication Suite</option>
-                    <option value="Complete Campus Bundle">Complete Campus Bundle</option>
+                  <label for="cPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone / WhatsApp *</label>
+                  <input id="cPhone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 outline-none text-sm transition-all" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Work Email *</label>
+                  <input id="cEmail" type="email" required placeholder="principal@school.edu.in" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label for="cService" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Solution Needed</label>
+                  <select id="cService" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 outline-none text-sm bg-white transition-all">
+                    <option>Complete Smart Campus Bundle</option>
+                    <option>School Management ERP</option>
+                    <option>Website &amp; Portal Development</option>
+                    <option>CCTV &amp; Security Surveillance</option>
+                    <option>PC &amp; Computer Lab Setup</option>
+                    <option>Smart ID Cards &amp; Biometrics</option>
                   </select>
                 </div>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="cPhone" class="block text-xs font-bold text-slate-700 mb-1.5">Phone Number *</label>
-                  <input type="tel" id="cPhone" required placeholder="+91 80807 67966" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 transition-all" />
-                </div>
-                <div>
-                  <label for="cEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Email Address *</label>
-                  <input type="email" id="cEmail" required placeholder="admin@school.edu.in" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 transition-all" />
-                </div>
-              </div>
-
               <div>
-                <label for="cMessage" class="block text-xs font-bold text-slate-700 mb-1.5">Project Requirements / Message</label>
-                <textarea id="cMessage" rows="3" placeholder="Tell us about your student strength, number of cameras, or website goals..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 transition-all"></textarea>
+                <label for="cMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Institution Name &amp; Requirements</label>
+                <textarea id="cMessage" rows="3" placeholder="Tell us about your student strength, lab size, or CCTV camera count..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-jadex-cyan focus:ring-2 focus:ring-jadex-cyan/20 outline-none text-sm transition-all"></textarea>
               </div>
 
-              <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all active:scale-[0.99]">
+              <button type="submit" class="btn-shimmer ripple-btn w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all active:scale-[0.99]">
                 <i class="fa-solid fa-paper-plane mr-2"></i>Submit Demo Request
               </button>
             </form>
@@ -799,115 +973,86 @@
   </section>
 
   <!-- =========================================================
-       9. FOOTER (4-Column Dark Navy)
+       9. FOOTER
        ========================================================= -->
-  <footer class="bg-jadex-navy text-slate-300 pt-16 pb-8 border-t border-slate-800">
+  <footer class="bg-jadex-navy text-slate-300 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
-
-        <!-- Column 1: Brand & Bio -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Brand Column -->
         <div>
-          <a href="#home" class="flex items-center gap-3 mb-4">
-            <!--
-              OPTIONAL LOCAL LOGO REPLACEMENT:
-              <img src="Jadex-Technology.jpg" alt="Jadex Technology Logo" class="w-10 h-10 object-contain rounded-lg bg-white p-0.5" />
-            -->
-            <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jadex Technology Footer Logo">
-              <defs>
-                <radialGradient id="jadexLogoGradFooter" cx="50%" cy="50%" r="55%" fx="50%" fy="50%">
-                  <stop offset="15%" stop-color="#38bdf8" />
-                  <stop offset="65%" stop-color="#0096d6" />
-                  <stop offset="100%" stop-color="#1d4ed8" />
-                </radialGradient>
-                <mask id="jadexHollowMaskFooter">
-                  <rect width="100" height="100" fill="white" />
-                  <path d="M 33 19 L 50 36 L 67 19" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 33 81 L 50 64 L 67 81" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 19 33 L 36 50 L 19 67" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 81 33 L 64 50 L 81 67" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                </mask>
-              </defs>
-              <g mask="url(#jadexHollowMaskFooter)">
-                <path d="M 33 19 L 50 36 L 67 19" stroke="url(#jadexLogoGradFooter)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 33 81 L 50 64 L 67 81" stroke="url(#jadexLogoGradFooter)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 19 33 L 36 50 L 19 67" stroke="url(#jadexLogoGradFooter)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexLogoGradFooter)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-            </svg>
-            <div>
-              <div class="font-display font-extrabold text-lg text-white leading-none">
-                JADEX <span class="text-sky-400">TECHNOLOGY</span>
-              </div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Smart Campus &amp; IT Solutions</div>
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JADEX TECHNOLOGY Footer Logo">
+                <defs>
+                  <linearGradient id="jadexFooterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#061539" />
+                    <stop offset="50%" stop-color="#0a2e7a" />
+                    <stop offset="100%" stop-color="#0096d6" />
+                  </linearGradient>
+                </defs>
+                <path d="M 33 19 L 50 36 L 67 19" stroke="url(#jadexFooterGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 33 81 L 50 64 L 67 81" stroke="url(#jadexFooterGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 19 33 L 36 50 L 19 67" stroke="url(#jadexFooterGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 81 33 L 64 50 L 81 67" stroke="url(#jadexFooterGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="font-display font-extrabold text-lg text-white">
+              JADEX <span class="text-sky-400">TECHNOLOGY</span>
             </div>
           </a>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Empowering schools, colleges, and modern businesses with reliable ERP software, web platforms, CCTV security, and complete IT infrastructure.
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+            Empowering educational institutions and enterprises with unified School ERP software, modern web platforms, AI security, and reliable IT infrastructure.
           </p>
         </div>
 
-        <!-- Column 2: Solutions -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Solutions</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#solutions" onclick="openSolutionModal('erp')" class="hover:text-sky-400 transition-colors">School Management ERP</a></li>
-            <li><a href="#solutions" onclick="openSolutionModal('website')" class="hover:text-sky-400 transition-colors">Website Development</a></li>
-            <li><a href="#solutions" onclick="openSolutionModal('cctv')" class="hover:text-sky-400 transition-colors">CCTV &amp; Surveillance</a></li>
-            <li><a href="#solutions" onclick="openSolutionModal('pclab')" class="hover:text-sky-400 transition-colors">PC &amp; Computer Lab Setup</a></li>
-            <li><a href="#solutions" onclick="openSolutionModal('idcards')" class="hover:text-sky-400 transition-colors">Smart ID &amp; Biometrics</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Quick Links -->
+        <!-- Quick Links -->
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
           <ul class="space-y-2.5 text-sm">
             <li><a href="#home" class="hover:text-sky-400 transition-colors">Home</a></li>
-            <li><a href="#mobile-app" class="hover:text-sky-400 transition-colors">Smart Campus App</a></li>
-            <li><a href="#process" class="hover:text-sky-400 transition-colors">How It Works</a></li>
-            <li><a href="#testimonials" class="hover:text-sky-400 transition-colors">Client Stories</a></li>
-            <li><a href="#contact" class="hover:text-sky-400 transition-colors">Book a Free Demo</a></li>
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">Our Solutions</a></li>
+            <li><a href="#mobile-app" class="hover:text-sky-400 transition-colors">Mobile App Preview</a></li>
+            <li><a href="#process" class="hover:text-sky-400 transition-colors">Deployment Process</a></li>
+            <li><a href="#contact" class="hover:text-sky-400 transition-colors">Contact &amp; Support</a></li>
           </ul>
         </div>
 
-        <!-- Column 4: Contact Info -->
+        <!-- Core Services -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact</h4>
-          <ul class="space-y-3 text-sm text-slate-400">
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-envelope text-sky-400 mt-1"></i>
-              <span>jagdishmoolya12345@gmail.com</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-phone text-sky-400 mt-1"></i>
-              <span>+91 80807 67966</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fa-solid fa-location-dot text-sky-400 mt-1"></i>
-              <span>Maharashtra, India</span>
-            </li>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Core Solutions</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">Cloud School ERP</a></li>
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">Website Development</a></li>
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">CCTV &amp; IP Surveillance</a></li>
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">PC &amp; Computer Lab Setup</a></li>
+            <li><a href="#solutions" class="hover:text-sky-400 transition-colors">RFID Smart ID &amp; Biometrics</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Connect With Us</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-sky-400"></i> +91 98765 43210</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-sky-400"></i> contact@jadextechnology.com</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-clock text-sky-400"></i> Mon – Sat: 9:00 AM – 7:00 PM</li>
           </ul>
         </div>
       </div>
 
-      <!-- Bottom Copyright -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <div>&copy; 2026 JADEX TECHNOLOGY. All rights reserved.</div>
-        <div class="flex items-center gap-4">
-          <a href="#contact" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#contact" class="hover:text-white transition-colors">Terms of Service</a>
-        </div>
+        <div>&copy; <span id="footerYear">2026</span> JADEX TECHNOLOGY. All rights reserved.</div>
+        <div>Designed for Smart Campuses &amp; Modern Enterprises</div>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       INTERACTIVE MODALS & TOAST NOTIFICATION
+       10. MODALS, TOAST & FLOATING CONTROLS
        ========================================================= -->
-
   <!-- Solution Details Modal -->
   <div id="solutionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-jadex-navy/70 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+    <div class="modal-spring bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
       <button type="button" onclick="closeSolutionModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -917,48 +1062,37 @@
 
   <!-- Book a Demo Modal -->
   <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-jadex-navy/70 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-      <button type="button" onclick="closeDemoModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+    <div class="modal-spring bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeDemoModal()" aria-label="Close demo modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="mb-5">
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-jadex-cyan/10 text-jadex-cyan mb-2">Free Consultation</span>
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-jadex-ice text-jadex-cyan mb-2">Free Consultation</span>
         <h3 class="font-display font-extrabold text-2xl text-jadex-navy">Book Your Live Demo</h3>
-        <p class="text-sm text-slate-500 mt-1">See how JADEX TECHNOLOGY can transform your campus or business.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">See JADEX Campus OS &amp; IT solutions in action.</p>
       </div>
-      <form id="modalDemoForm" class="space-y-3.5" novalidate>
+      <form id="modalDemoForm" class="space-y-4" novalidate>
         <div>
-          <label for="mName" class="block text-xs font-bold text-slate-700 mb-1">Institution / Company Name *</label>
-          <input type="text" id="mName" required placeholder="Your School or Business Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan" />
+          <label for="mName" class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+          <input id="mName" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-jadex-cyan outline-none text-sm" />
         </div>
         <div>
-          <label for="mService" class="block text-xs font-bold text-slate-700 mb-1">Interested Solution *</label>
-          <select id="mService" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-jadex-cyan">
-            <option value="School Management ERP">School Management ERP</option>
-            <option value="Website Development">Website Development</option>
-            <option value="CCTV & Surveillance Setup">CCTV &amp; Surveillance Setup</option>
-            <option value="PC & Computer Lab Setup">PC &amp; Computer Lab Setup</option>
-            <option value="Smart ID Cards & Biometrics">Smart ID Cards &amp; Biometrics</option>
-            <option value="Payment & Communication Suite">Payment &amp; Communication Suite</option>
-          </select>
+          <label for="mPhone" class="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp *</label>
+          <input id="mPhone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-jadex-cyan outline-none text-sm" />
         </div>
         <div>
-          <label for="mPhone" class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-          <input type="tel" id="mPhone" required placeholder="+91 80807 67966" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan" />
+          <label for="mEmail" class="block text-xs font-bold text-slate-600 mb-1">Email Address *</label>
+          <input id="mEmail" type="email" required placeholder="you@institution.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-jadex-cyan outline-none text-sm" />
         </div>
-        <div>
-          <label for="mEmail" class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
-          <input type="email" id="mEmail" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-jadex-cyan" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all">
-          Confirm Demo Booking
+        <button type="submit" class="btn-shimmer ripple-btn w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all">
+          Confirm Free Demo
         </button>
       </form>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast" class="fixed bottom-6 left-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
     <div class="bg-jadex-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
       <div id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
         <i class="fa-solid fa-check"></i>
@@ -970,12 +1104,22 @@
     </div>
   </div>
 
+  <!-- Floating Quick-Action Controls (WhatsApp + Back-to-Top) -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <button id="backToTopBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-11 h-11 rounded-full bg-jadex-navy text-white shadow-xl border border-slate-700 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-jadex-cyan">
+      <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+    <a href="https://wa.me/919876543210?text=Hello%20JADEX%20TECHNOLOGY%2C%20I%20would%20like%20to%20book%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 wa-pulse">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
   <!-- =========================================================
-       JAVASCRIPT: INTERACTIVITY, MODALS, COUNTERS & PREVIEWS
+       JAVASCRIPT: INTERACTIVITY, CANVAS, 3D TILT & ANIMATIONS
        ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 1. HERO INTERACTIVE DASHBOARD DATA & SWITCHER
+    // 1. HERO INTERACTIVE DASHBOARD DATA (Animated Bars & Rings)
     // ---------------------------------------------------------
     const heroDashboardData = {
       erp: `
@@ -998,32 +1142,36 @@
             </div>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
-            <div class="flex items-center justify-between text-xs font-bold text-jadex-navy mb-2">
-              <span>Academic Term Progress</span>
-              <span class="text-jadex-cyan">86% Complete</span>
+            <div class="flex items-center justify-between text-xs font-bold text-jadex-navy mb-3">
+              <span>Monthly ERP Activity</span>
+              <span class="text-jadex-cyan">86% Automated</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full w-[86%] bg-gradient-to-r from-jadex-royal to-jadex-cyan rounded-full"></div>
-            </div>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-jadex-ice text-jadex-royal text-[11px] font-semibold">Timetable Ready</span>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Report Cards Live</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-semibold">Parent App Active</span>
+            <div class="flex items-end justify-between gap-2 h-20 px-1">
+              <div class="flex-1 bg-jadex-ice rounded-t-lg h-full flex items-end"><div class="bar-anim w-full h-[55%] bg-jadex-royal/70 rounded-t-lg"></div></div>
+              <div class="flex-1 bg-jadex-ice rounded-t-lg h-full flex items-end"><div class="bar-anim w-full h-[72%] bg-jadex-royal/85 rounded-t-lg" style="animation-delay:60ms"></div></div>
+              <div class="flex-1 bg-jadex-ice rounded-t-lg h-full flex items-end"><div class="bar-anim w-full h-[64%] bg-jadex-cyan/80 rounded-t-lg" style="animation-delay:120ms"></div></div>
+              <div class="flex-1 bg-jadex-ice rounded-t-lg h-full flex items-end"><div class="bar-anim w-full h-[88%] bg-jadex-cyan rounded-t-lg" style="animation-delay:180ms"></div></div>
+              <div class="flex-1 bg-jadex-ice rounded-t-lg h-full flex items-end"><div class="bar-anim w-full h-[96%] bg-gradient-to-t from-jadex-royal to-sky-400 rounded-t-lg" style="animation-delay:240ms"></div></div>
             </div>
           </div>
         </div>
       `,
       fees: `
         <div class="phone-fade space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-              <div class="text-xs font-semibold text-slate-600">Today's Attendance</div>
-              <div class="font-display font-extrabold text-2xl text-emerald-700 mt-1">96.4%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Biometric + RFID Auto-Sync</div>
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
+              <svg class="w-14 h-14 -rotate-90 shrink-0" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#d1fae5" stroke-width="7"></circle>
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" class="ring-anim" style="--ring-offset: 12;"></circle>
+              </svg>
+              <div>
+                <div class="text-[11px] font-semibold text-slate-600">Attendance</div>
+                <div class="font-display font-extrabold text-xl text-emerald-700">96.4%</div>
+              </div>
             </div>
             <div class="p-4 rounded-2xl bg-jadex-ice border border-sky-100">
               <div class="text-xs font-semibold text-slate-600">Fee Collection (Q3)</div>
-              <div class="font-display font-extrabold text-2xl text-jadex-navy mt-1">₹18.4L</div>
+              <div class="font-display font-extrabold text-2xl text-jadex-navy mt-1">&#8377;18.4L</div>
               <div class="text-[11px] text-jadex-cyan font-semibold mt-0.5">92% Collected Online</div>
             </div>
           </div>
@@ -1036,10 +1184,6 @@
               <span class="font-semibold text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-500 mr-1.5"></i>Automated Fee Reminders</span>
               <span class="font-bold text-jadex-cyan">Sent (142)</span>
             </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-700"><i class="fa-solid fa-file-invoice text-jadex-royal mr-1.5"></i>Instant Digital Receipts</span>
-              <span class="font-bold text-slate-600">Auto-Generated</span>
-            </div>
           </div>
         </div>
       `,
@@ -1049,7 +1193,7 @@
             <div class="p-4 rounded-2xl bg-jadex-navy text-white">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-slate-300">IP CCTV Cameras</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
               </div>
               <div class="font-display font-extrabold text-2xl mt-1">32 / 32</div>
               <div class="text-[11px] text-sky-300 mt-0.5">NVR Recording • Mobile View</div>
@@ -1074,20 +1218,21 @@
     };
 
     function switchHeroTab(tabKey) {
-      const container = document.getElementById('heroDashboardContent');
-      container.innerHTML = heroDashboardData[tabKey];
-
+      const container = document.getElementById('heroTabContent');
+      if (container && heroDashboardData[tabKey]) {
+        container.innerHTML = heroDashboardData[tabKey];
+      }
       document.querySelectorAll('.hero-tab-btn').forEach(btn => {
-        btn.classList.remove('bg-jadex-navy', 'text-white', 'shadow-sm');
-        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        if (btn.dataset.heroTab === tabKey) {
+          btn.className = 'hero-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-jadex-navy text-white transition-all whitespace-nowrap';
+        } else {
+          btn.className = 'hero-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap';
+        }
       });
-      const activeBtn = document.getElementById(`heroTab-${tabKey}`);
-      activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
-      activeBtn.classList.add('bg-jadex-navy', 'text-white', 'shadow-sm');
     }
 
     // ---------------------------------------------------------
-    // 2. SOLUTIONS DATA, RENDERING, FILTERING & MODAL
+    // 2. SOLUTIONS DATA, FILTERING & DETAIL MODAL
     // ---------------------------------------------------------
     const solutionsList = [
       {
@@ -1096,43 +1241,43 @@
         title: 'School Management ERP',
         icon: 'fa-graduation-cap',
         color: 'from-jadex-navy to-jadex-royal',
-        shortDesc: 'Complete cloud ERP to automate admissions, attendance, fees, exams, and parent communication.',
-        bullets: ['Online Admissions & Student Profiles', 'Automated Fee & Receipt Management', 'Exams, Report Cards & Timetable'],
-        fullModules: ['Student Information System (SIS)', 'Online Fee Collection & Defaulter Alerts', 'Biometric & App Attendance Tracking', 'Exam Scheduling & Automated Marksheets', 'Transport, Library & Inventory Modules', 'Dedicated Principal, Teacher & Parent Portals']
+        shortDesc: 'All-in-one cloud ERP automating admissions, attendance, fees, exams, report cards, and parent communication.',
+        bullets: ['Online Admissions & Student Profiles', 'Automated Fee Billing & Receipts', 'Exam Grading & Digital Report Cards'],
+        fullModules: ['Student Admission & TC Generator', 'Automated Fee Management & UPI Integration', 'Exam Timetable, Marks & CBSE/ICSE Report Cards', 'Staff Payroll & Leave Tracking', 'Library, Inventory & Transport Modules', 'Role-Based Admin, Teacher & Parent Dashboards']
       },
       {
-        id: 'website',
+        id: 'web',
         category: 'software',
-        title: 'Website Development',
+        title: 'Website & Portal Development',
         icon: 'fa-globe',
         color: 'from-jadex-royal to-jadex-cyan',
-        shortDesc: 'Fast, mobile-first institutional and corporate websites engineered for trust and online enquiries.',
-        bullets: ['Modern Responsive UI/UX Design', 'Online Admission & Enquiry Portals', 'SEO-Ready & Lightning-Fast Hosting'],
-        fullModules: ['Custom School, College & Business Websites', 'Integrated Online Admission Forms', 'Notice Board, Gallery & Event Management', 'SSL Security & Search Engine Optimization', 'WhatsApp & CRM Lead Integration', 'Ongoing Maintenance & Content Updates']
+        shortDesc: 'High-speed, mobile-first institutional websites and custom web portals built to boost admissions and brand trust.',
+        bullets: ['Responsive Mobile-First UI/UX', 'SEO & Google Search Optimized', 'Direct Admission Inquiry Forms'],
+        fullModules: ['Custom Branded Institutional Website', 'Dynamic Notice Board & Event Gallery', 'Online Admission Inquiry & Lead CRM', 'SSL Security, Cloud Hosting & Domain Setup', 'Fast-Loading SEO Architecture', 'Easy Admin CMS for Daily Updates']
       },
       {
         id: 'cctv',
         category: 'hardware',
-        title: 'CCTV & Surveillance Setup',
+        title: 'CCTV & AI Surveillance',
         icon: 'fa-video',
-        color: 'from-indigo-600 to-jadex-cyan',
-        shortDesc: 'End-to-end campus and office security with HD/IP cameras, NVR configuration, and live mobile viewing.',
-        bullets: ['IP & HD Night-Vision Cameras', 'NVR/DVR & Structured Cabling', 'Static IP & Smartphone Live View'],
-        fullModules: ['Classroom, Corridor & Perimeter Surveillance', 'High-Capacity NVR/DVR Storage Setup', 'Remote Live Monitoring on Mobile & Desktop', 'Motion Detection & Night Vision Optics', 'Clean Concealed Conduit Cabling', 'Annual Maintenance Contract (AMC) Support']
+        color: 'from-emerald-600 to-teal-500',
+        shortDesc: 'Enterprise-grade HD IP cameras, NVR storage, and mobile remote monitoring for 24×7 campus safety.',
+        bullets: ['2MP / 4MP / 5MP Night-Vision IP Cameras', 'Centralized NVR & Cloud Backup', 'Live Mobile & Principal Desk Viewing'],
+        fullModules: ['Campus-Wide Blind-Spot Audit & Cabling', 'HD IP Cameras for Classrooms, Gates & Buses', 'Multi-Channel NVR with 30–90 Days Storage', 'Mobile App Remote Viewing for Management', 'Motion Detection & Perimeter Alerts', 'Annual Maintenance Contract (AMC)']
       },
       {
-        id: 'pclab',
+        id: 'labs',
         category: 'hardware',
         title: 'PC & Computer Lab Setup',
         icon: 'fa-desktop',
-        color: 'from-emerald-600 to-teal-500',
-        shortDesc: 'Turnkey computer lab and office workstation deployment with structured networking and AMC support.',
-        bullets: ['Desktop & Workstation Deployment', 'LAN Networking, Routers & Wi-Fi', 'Printers, UPS & Annual Maintenance'],
-        fullModules: ['Custom-Built or Branded Lab Computers', 'Structured Cat6 LAN & Managed Switches', 'Campus-Wide High-Speed Wi-Fi Setup', 'Network Printers, Projectors & Smart Boards', 'UPS Power Backup & Surge Protection', 'On-Site Troubleshooting & Hardware AMC']
+        color: 'from-sky-600 to-blue-500',
+        shortDesc: 'Turnkey computer labs with branded desktops, structured Gigabit LAN cabling, UPS backup, and Wi-Fi coverage.',
+        bullets: ['Branded Desktops & Smart Displays', 'Structured Gigabit LAN & Campus Wi-Fi', 'UPS Power Backup & Annual Support'],
+        fullModules: ['High-Performance Lab PCs & Thin Clients', 'Structured Cat6 Networking & Server Racks', 'High-Speed Enterprise Campus Wi-Fi', 'Interactive Smart Boards & Projectors', 'Licensed OS, Antivirus & Lab Monitoring Software', 'Online UPS Backup & On-Site IT Support']
       },
       {
         id: 'idcards',
-        category: 'hardware',
+        category: 'smartid',
         title: 'Smart ID Cards & Biometrics',
         icon: 'fa-id-card',
         color: 'from-amber-500 to-orange-500',
@@ -1141,25 +1286,26 @@
         fullModules: ['Custom-Designed Lanyard & PVC ID Cards', 'RFID Tap-and-Go Student Attendance', 'Face Recognition & Fingerprint Staff Machines', 'Real-Time Sync with School ERP', 'Visitor Management & Gate Passes', 'Bulk Printing & Re-issue Support']
       },
       {
-        id: 'payments',
+        id: 'comm',
         category: 'software',
         title: 'Payment & Communication Suite',
-        icon: 'fa-credit-card',
-        color: 'from-sky-500 to-jadex-royal',
-        shortDesc: 'Seamless online fee payment gateway paired with automated SMS, WhatsApp, and digital receipt alerts.',
-        bullets: ['UPI, Card & NetBanking Gateway', 'Automated SMS & WhatsApp Alerts', 'Instant GST/Fee Digital Receipts'],
-        fullModules: ['Zero-Hassle Online Fee Gateway Integration', 'Automated Due-Date & Absentee Alerts', 'WhatsApp Broadcasts for Notices & Circulars', 'Instant PDF Receipts & Accounting Reports', 'Multi-Head Fee Splitting & Concession Tracking', 'Bank Reconciliation Dashboard']
+        icon: 'fa-comments-dollar',
+        color: 'from-indigo-600 to-violet-500',
+        shortDesc: 'Seamless online fee collection via UPI/Cards paired with automated WhatsApp, SMS, and push notifications.',
+        bullets: ['Zero-Hassle UPI, Card & NetBanking', 'Official WhatsApp & SMS Broadcasts', 'Instant Digital Receipts & Defaulter Alerts'],
+        fullModules: ['Integrated Fee Payment Gateway (UPI/Cards)', 'Automated Due-Date & Late-Fee Reminders', 'Bulk WhatsApp Circulars & Homework Alerts', 'DLT-Approved Transactional SMS Gateway', 'Instant PDF Receipt Generation', 'Real-Time Reconciliation Reports']
       }
     ];
 
     function renderSolutions(filter = 'all') {
       const grid = document.getElementById('solutionsGrid');
+      if (!grid) return;
       const filtered = filter === 'all' ? solutionsList : solutionsList.filter(s => s.category === filter);
 
-      grid.innerHTML = filtered.map(sol => `
-        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+      grid.innerHTML = filtered.map((sol, idx) => `
+        <div class="tilt-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:border-jadex-cyan/40 hover:shadow-xl flex flex-col justify-between phone-fade" style="animation-delay: ${idx * 60}ms;">
           <div>
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${sol.color} text-white flex items-center justify-center text-2xl shadow-md mb-6">
+            <div class="card-icon-bounce w-14 h-14 rounded-2xl bg-gradient-to-br ${sol.color} text-white flex items-center justify-center text-2xl shadow-md mb-6">
               <i class="fa-solid ${sol.icon}"></i>
             </div>
             <h3 class="font-display font-bold text-xl text-jadex-navy">${sol.title}</h3>
@@ -1174,24 +1320,24 @@
             </ul>
           </div>
           <div class="mt-7 pt-5 border-t border-slate-100">
-            <button type="button" onclick="openSolutionModal('${sol.id}')" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-jadex-royal bg-jadex-ice hover:bg-jadex-navy hover:text-white transition-all flex items-center justify-center gap-2">
+            <button type="button" onclick="openSolutionModal('${sol.id}')" class="ripple-btn w-full py-2.5 px-4 rounded-xl text-sm font-bold text-jadex-royal bg-jadex-ice hover:bg-jadex-navy hover:text-white transition-all flex items-center justify-center gap-2">
               <span>View Details</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
           </div>
         </div>
       `).join('');
+
+      attachTiltEffect();
     }
 
-    function filterSolutions(filter) {
-      renderSolutions(filter);
+    function filterSolutions(category) {
+      renderSolutions(category);
       document.querySelectorAll('.sol-filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.classList.add('bg-jadex-navy', 'text-white');
-          btn.classList.remove('text-slate-600');
+        if (btn.dataset.filter === category) {
+          btn.className = 'sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-jadex-navy text-white transition-all';
         } else {
-          btn.classList.remove('bg-jadex-navy', 'text-white');
-          btn.classList.add('text-slate-600');
+          btn.className = 'sol-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-jadex-navy transition-all';
         }
       });
     }
@@ -1201,30 +1347,28 @@
       if (!sol) return;
       const body = document.getElementById('solutionModalBody');
       body.innerHTML = `
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${sol.color} text-white flex items-center justify-center text-2xl shadow-md mb-4">
-          <i class="fa-solid ${sol.icon}"></i>
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${sol.color} text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+            <i class="fa-solid ${sol.icon}"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-jadex-cyan">JADEX Solution</span>
+            <h3 class="font-display font-extrabold text-2xl text-jadex-navy">${sol.title}</h3>
+          </div>
         </div>
-        <h3 class="font-display font-extrabold text-2xl text-jadex-navy">${sol.title}</h3>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${sol.shortDesc}</p>
-        <div class="mt-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Included Modules &amp; Deliverables</div>
-          <ul class="space-y-2.5">
-            ${sol.fullModules.map(m => `
-              <li class="flex items-start gap-2.5 text-sm text-slate-700">
-                <i class="fa-solid fa-check text-jadex-cyan mt-1"></i>
-                <span>${m}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-        <div class="mt-7 flex gap-3">
-          <button type="button" onclick="requestQuoteFor('${sol.title}')" class="flex-1 py-3 px-5 rounded-xl font-semibold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all">
-            Request Quote
-          </button>
-          <button type="button" onclick="closeSolutionModal()" class="py-3 px-5 rounded-xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
-            Close
-          </button>
-        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-5">${sol.shortDesc}</p>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Included Capabilities</div>
+        <ul class="space-y-2.5 mb-7">
+          ${sol.fullModules.map(m => `
+            <li class="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
+              <i class="fa-solid fa-check-double text-emerald-500 mt-1 shrink-0"></i>
+              <span>${m}</span>
+            </li>
+          `).join('')}
+        </ul>
+        <button type="button" onclick="closeSolutionModal(); openDemoModal();" class="btn-shimmer ripple-btn w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-jadex-navy via-jadex-royal to-jadex-cyan hover:shadow-glow transition-all">
+          Request Quote for ${sol.title}
+        </button>
       `;
       const modal = document.getElementById('solutionModal');
       modal.classList.remove('hidden');
@@ -1237,186 +1381,185 @@
       modal.classList.remove('flex');
     }
 
-    function requestQuoteFor(serviceTitle) {
-      closeSolutionModal();
-      openDemoModal(serviceTitle);
-    }
-
     // ---------------------------------------------------------
-    // 3. SMART CAMPUS MOBILE APP INTERACTIVE FEATURE HUB
+    // 3. SMART CAMPUS MOBILE APP HUB
     // ---------------------------------------------------------
     const appFeatures = [
       {
-        id: 'fees',
-        title: 'Online Fees',
-        icon: 'fa-indian-rupee-sign',
-        desc: 'Pay school fees via UPI/Cards with instant digital receipts.',
-        screen: `
-          <div class="phone-fade space-y-3">
-            <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-semibold text-slate-500">Term 2 Tuition Fee</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">Due 25 Dec</span>
-              </div>
-              <div class="font-display font-extrabold text-2xl text-jadex-navy mt-1">₹12,500</div>
-              <button type="button" class="mt-3 w-full py-2 rounded-xl bg-jadex-cyan text-white text-xs font-bold">Pay Now via UPI</button>
-            </div>
-            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-emerald-800">Term 1 Paid</div>
-                <div class="text-[11px] text-emerald-600">Receipt #JDX-4092</div>
-              </div>
-              <i class="fa-solid fa-download text-emerald-600"></i>
-            </div>
-          </div>
-        `
-      },
-      {
         id: 'attendance',
-        title: 'Live Attendance',
-        icon: 'fa-calendar-check',
-        desc: 'Real-time daily attendance & instant absentee notifications.',
+        title: 'Smart Attendance',
+        subtitle: 'Biometric & RFID sync',
+        icon: 'fa-user-check',
         screen: `
           <div class="phone-fade space-y-3">
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 text-center">
-              <div class="text-xs text-slate-500 font-semibold">December Attendance</div>
-              <div class="font-display font-extrabold text-3xl text-emerald-600 mt-1">96.5%</div>
-              <div class="text-[11px] text-slate-400 mt-1">22 Present • 1 Leave • 0 Absent</div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-jadex-navy">Aarav Sharma (Std 8-A)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Present</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">Checked in via RFID Gate 1 • 08:12 AM</div>
             </div>
-            <div class="p-3 rounded-2xl bg-jadex-ice border border-sky-100 flex items-center gap-3">
-              <i class="fa-solid fa-bell text-jadex-cyan"></i>
-              <div class="text-xs text-jadex-navy font-medium">Checked in at <strong>08:12 AM</strong> via RFID Gate 1</div>
+            <div class="bg-jadex-ice p-3.5 rounded-2xl border border-sky-100">
+              <div class="text-[11px] font-semibold text-slate-600">Monthly Attendance Rate</div>
+              <div class="font-display font-extrabold text-2xl text-jadex-navy mt-0.5">96.8%</div>
+              <div class="w-full h-2 bg-white rounded-full mt-2 overflow-hidden">
+                <div class="h-full w-[96%] bg-jadex-cyan rounded-full"></div>
+              </div>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border border-slate-200/80 text-[11px] text-slate-600 flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+              <span>Instant SMS &amp; WhatsApp sent to parent.</span>
             </div>
           </div>
         `
       },
       {
-        id: 'exams',
-        title: 'Exam Results',
-        icon: 'fa-award',
-        desc: 'Digital report cards, subject analytics, and grade sheets.',
+        id: 'fees',
+        title: 'Online Fee Pay',
+        subtitle: 'UPI, Cards & receipts',
+        icon: 'fa-indian-rupee-sign',
         screen: `
-          <div class="phone-fade space-y-2.5">
-            <div class="p-3.5 rounded-2xl bg-jadex-navy text-white flex items-center justify-between">
+          <div class="phone-fade space-y-3">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] text-slate-500 font-semibold">Quarter 3 Tuition Fee</div>
+              <div class="font-display font-extrabold text-2xl text-jadex-navy mt-0.5">&#8377;12,500</div>
+              <div class="mt-3 flex items-center justify-between text-[11px]">
+                <span class="text-slate-500">Due Date: 15 Jan</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Paid via UPI</span>
+              </div>
+            </div>
+            <div class="bg-jadex-navy text-white p-3.5 rounded-2xl flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-sky-300">Mid-Term Overall</div>
-                <div class="font-display font-extrabold text-xl">92.4% (A+)</div>
+                <div class="text-xs font-bold">Digital Receipt #JDX-409</div>
+                <div class="text-[10px] text-sky-300">Auto-synced with Accounts</div>
               </div>
-              <i class="fa-solid fa-trophy text-amber-400 text-2xl"></i>
-            </div>
-            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between text-xs font-semibold">
-              <span>Mathematics</span><span class="text-jadex-cyan">96 / 100</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between text-xs font-semibold">
-              <span>Science &amp; Tech</span><span class="text-jadex-cyan">94 / 100</span>
+              <i class="fa-solid fa-file-pdf text-sky-400 text-lg"></i>
             </div>
           </div>
         `
       },
       {
-        id: 'certs',
-        title: 'Digital Certificates',
-        icon: 'fa-file-shield',
-        desc: 'Download Bonafide, Transfer & Merit certificates anytime.',
-        screen: `
-          <div class="phone-fade space-y-3">
-            <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-file-pdf text-rose-500 text-lg"></i>
-                <div>
-                  <div class="text-xs font-bold text-jadex-navy">Bonafide Certificate</div>
-                  <div class="text-[10px] text-slate-400">Verified QR Signed</div>
-                </div>
-              </div>
-              <span class="text-xs font-bold text-jadex-cyan">PDF</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-certificate text-amber-500 text-lg"></i>
-                <div>
-                  <div class="text-xs font-bold text-jadex-navy">Science Olympiad</div>
-                  <div class="text-[10px] text-slate-400">Merit Award 2026</div>
-                </div>
-              </div>
-              <span class="text-xs font-bold text-jadex-cyan">PDF</span>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'timetable',
-        title: 'Timetable',
-        icon: 'fa-clock',
-        desc: 'Daily class schedules, homework updates, and exam dates.',
+        id: 'homework',
+        title: 'Homework & Notes',
+        subtitle: 'Daily digital diary',
+        icon: 'fa-book-open',
         screen: `
           <div class="phone-fade space-y-2.5">
-            <div class="p-3 rounded-xl bg-white border-l-4 border-jadex-cyan shadow-sm">
-              <div class="text-[10px] font-bold text-jadex-cyan">09:00 AM – 09:45 AM</div>
-              <div class="text-xs font-bold text-jadex-navy">Computer Science Lab</div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-jadex-royal">Mathematics</span>
+                <span class="text-[10px] text-slate-400">Today</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">Complete Exercise 6.2 (Q1 to Q5) &amp; upload worksheet PDF.</p>
             </div>
-            <div class="p-3 rounded-xl bg-white border-l-4 border-jadex-royal shadow-sm">
-              <div class="text-[10px] font-bold text-jadex-royal">10:00 AM – 10:45 AM</div>
-              <div class="text-xs font-bold text-jadex-navy">Mathematics • Room 204</div>
-            </div>
-            <div class="p-3 rounded-xl bg-white border-l-4 border-emerald-500 shadow-sm">
-              <div class="text-[10px] font-bold text-emerald-600">11:00 AM – 11:45 AM</div>
-              <div class="text-xs font-bold text-jadex-navy">Physics Practical</div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-600">Science Lab</span>
+                <span class="text-[10px] text-slate-400">Tomorrow</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">Bring Physics practical journal for optics experiment.</p>
             </div>
           </div>
         `
       },
       {
-        id: 'biometric',
-        title: 'Biometric Sync',
-        icon: 'fa-fingerprint',
-        desc: 'Automated RFID & face-recognition logs synced to cloud.',
+        id: 'results',
+        title: 'Exams & Results',
+        subtitle: 'Instant report cards',
+        icon: 'fa-award',
         screen: `
           <div class="phone-fade space-y-3">
-            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
-              <i class="fa-solid fa-fingerprint text-3xl text-emerald-600 mb-2"></i>
-              <div class="text-xs font-bold text-emerald-900">Biometric Terminal Online</div>
-              <div class="text-[11px] text-emerald-700 mt-0.5">Last Punch Synced: Just now</div>
+            <div class="bg-gradient-to-br from-jadex-royal to-jadex-cyan text-white p-4 rounded-2xl">
+              <div class="text-[11px] text-sky-100">Term 1 Overall Grade</div>
+              <div class="font-display font-extrabold text-3xl mt-0.5">A+ (94.2%)</div>
+              <div class="text-[11px] text-sky-100 mt-1">Rank #2 in Class 8-A</div>
             </div>
-            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
-              Auto-generates monthly staff payroll &amp; student attendance registers.
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 space-y-2 text-xs">
+              <div class="flex justify-between"><span>Mathematics</span><span class="font-bold text-jadex-navy">98 / 100</span></div>
+              <div class="flex justify-between"><span>Science</span><span class="font-bold text-jadex-navy">95 / 100</span></div>
+              <div class="flex justify-between"><span>Computer Science</span><span class="font-bold text-jadex-navy">99 / 100</span></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'transport',
+        title: 'Live Bus GPS',
+        subtitle: 'Route & ETA alerts',
+        icon: 'fa-bus',
+        screen: `
+          <div class="phone-fade space-y-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-jadex-navy">Bus #04 • Route East</span>
+                <span class="text-[10px] font-bold text-emerald-600">On Time</span>
+              </div>
+              <div class="text-[11px] text-slate-500">Approaching Station Road • ETA 4 mins</div>
+            </div>
+            <div class="bg-jadex-ice p-3.5 rounded-2xl border border-sky-100 text-[11px] text-jadex-royal font-medium">
+              <i class="fa-solid fa-location-crosshairs mr-1.5 text-jadex-cyan"></i>Live GPS tracking active with driver call button.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'notices',
+        title: 'Circulars & Alerts',
+        subtitle: 'Zero missed notices',
+        icon: 'fa-bullhorn',
+        screen: `
+          <div class="phone-fade space-y-2.5">
+            <div class="bg-white p-3.5 rounded-2xl border-l-4 border-jadex-cyan shadow-sm">
+              <div class="text-xs font-bold text-jadex-navy">Annual Tech &amp; Science Expo</div>
+              <p class="text-[11px] text-slate-600 mt-1">Parents are invited this Saturday from 10:00 AM in the main auditorium.</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border-l-4 border-amber-400 shadow-sm">
+              <div class="text-xs font-bold text-jadex-navy">PTM Schedule Updated</div>
+              <p class="text-[11px] text-slate-600 mt-1">Slot bookings are now open directly inside the app.</p>
             </div>
           </div>
         `
       },
       {
         id: 'cctv',
-        title: 'CCTV Alerts',
-        icon: 'fa-video',
-        desc: 'Authorized admin live camera monitoring & security alerts.',
+        title: 'Campus Safety',
+        subtitle: 'CCTV & gate logs',
+        icon: 'fa-shield-halved',
         screen: `
           <div class="phone-fade space-y-3">
-            <div class="p-3.5 rounded-2xl bg-jadex-navy text-white">
-              <div class="flex items-center justify-between text-[11px] mb-2">
-                <span class="text-sky-300 font-bold">CAM-01 • Main Gate</span>
-                <span class="px-2 py-0.5 rounded bg-rose-500 text-white text-[9px] font-bold">LIVE</span>
+            <div class="bg-jadex-navy text-white p-4 rounded-2xl">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold">Security Monitor</span>
+                <span class="text-emerald-400 font-bold">● Live</span>
               </div>
-              <div class="h-24 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 text-xs">
-                <i class="fa-solid fa-video mr-2 text-sky-400"></i> HD 1080p Stream Active
-              </div>
+              <div class="text-[11px] text-slate-300 mt-1.5">32 HD IP Cameras Recording • Main Gate RFID Active</div>
             </div>
-            <div class="text-[11px] text-slate-500 text-center">Encrypted Admin-Only NVR Feed</div>
+            <div class="bg-white p-3 rounded-2xl border border-slate-200/80 text-[11px] text-slate-600">
+              <i class="fa-solid fa-id-badge text-jadex-cyan mr-1.5"></i>Digital Visitor Pass verified at reception.
+            </div>
           </div>
         `
       },
       {
-        id: 'support',
-        title: 'Parent Support',
-        icon: 'fa-comments',
-        desc: 'Direct messaging with class teachers, notices & circulars.',
+        id: 'timetable',
+        title: 'Smart Timetable',
+        subtitle: 'Daily periods & subs',
+        icon: 'fa-calendar-week',
         screen: `
           <div class="phone-fade space-y-2.5">
-            <div class="p-3 rounded-2xl bg-white border border-slate-200">
-              <div class="text-[10px] font-bold text-jadex-cyan">Principal's Circular</div>
-              <div class="text-xs font-semibold text-jadex-navy mt-0.5">Annual Science Exhibition on 28th Dec. All parents invited!</div>
+            <div class="bg-white p-3 rounded-2xl border border-slate-200/80 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-jadex-navy">09:00 AM • Computer Lab</div>
+                <div class="text-[10px] text-slate-500">Lab 2 • Prof. Nair</div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-jadex-ice text-jadex-cyan">Now</span>
             </div>
-            <div class="p-3 rounded-2xl bg-jadex-ice border border-sky-100">
-              <div class="text-[10px] font-bold text-jadex-royal">Class Teacher</div>
-              <div class="text-xs text-slate-700 mt-0.5">PTM slots are now open for booking in the app.</div>
+            <div class="bg-white p-3 rounded-2xl border border-slate-200/80 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-jadex-navy">10:00 AM • Mathematics</div>
+                <div class="text-[10px] text-slate-500">Room 204 • Mrs. Joshi</div>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-400">Next</span>
             </div>
           </div>
         `
@@ -1425,90 +1568,95 @@
 
     function renderAppFeatureHub() {
       const grid = document.getElementById('appFeatureGrid');
-      grid.innerHTML = appFeatures.map((feat, idx) => `
-        <button type="button" onclick="selectAppFeature('${feat.id}')" id="appFeat-${feat.id}" class="app-feat-btn text-left p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 ${idx === 0 ? 'bg-jadex-navy text-white border-jadex-navy shadow-lg' : 'bg-white text-slate-700 border-slate-200 hover:border-jadex-cyan hover:bg-jadex-ice/40'}">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${idx === 0 ? 'bg-jadex-cyan text-white' : 'bg-jadex-ice text-jadex-cyan'}">
-            <i class="fa-solid ${feat.icon}"></i>
+      if (!grid) return;
+      grid.innerHTML = appFeatures.map(f => `
+        <button type="button" onclick="selectAppFeature('${f.id}')" data-app-feat="${f.id}" class="app-feat-btn text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-jadex-cyan hover:shadow-md transition-all flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-jadex-ice text-jadex-cyan flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid ${f.icon}"></i>
           </div>
           <div>
-            <div class="font-display font-bold text-sm ${idx === 0 ? 'text-white' : 'text-jadex-navy'}">${feat.title}</div>
-            <div class="text-xs mt-1 leading-snug ${idx === 0 ? 'text-slate-300' : 'text-slate-500'}">${feat.desc}</div>
+            <div class="font-display font-bold text-sm text-jadex-navy">${f.title}</div>
+            <div class="text-xs text-slate-500">${f.subtitle}</div>
           </div>
         </button>
       `).join('');
-      selectAppFeature('fees');
+
+      selectAppFeature('attendance', false);
     }
 
-    function selectAppFeature(featId) {
+    function selectAppFeature(featId, showNotification = true) {
       const feat = appFeatures.find(f => f.id === featId);
       if (!feat) return;
 
-      document.getElementById('phoneHeaderTitle').textContent = feat.title;
-      document.getElementById('phoneHeaderIcon').className = `fa-solid ${feat.icon}`;
-      document.getElementById('phoneScreenBody').innerHTML = feat.screen;
+      const titleEl = document.getElementById('phoneHeaderTitle');
+      const iconEl = document.getElementById('phoneHeaderIcon');
+      const bodyEl = document.getElementById('phoneScreenBody');
+      if (titleEl) titleEl.textContent = feat.title;
+      if (iconEl) iconEl.className = `fa-solid ${feat.icon}`;
+      if (bodyEl) bodyEl.innerHTML = feat.screen;
+
+      if (showNotification) {
+        const pToast = document.getElementById('phoneLiveToast');
+        const pToastText = document.getElementById('phoneLiveToastText');
+        if (pToast && pToastText) {
+          pToastText.textContent = `${feat.title} • Live Synced`;
+          pToast.classList.remove('hidden', 'phone-toast-anim');
+          void pToast.offsetWidth;
+          pToast.classList.add('phone-toast-anim');
+        }
+      }
 
       document.querySelectorAll('.app-feat-btn').forEach(btn => {
-        const isTarget = btn.id === `appFeat-${featId}`;
-        btn.className = `app-feat-btn text-left p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 ${
-          isTarget
-            ? 'bg-jadex-navy text-white border-jadex-navy shadow-lg'
-            : 'bg-white text-slate-700 border-slate-200 hover:border-jadex-cyan hover:bg-jadex-ice/40'
-        }`;
-        const iconBox = btn.querySelector('div:first-child');
-        const titleEl = btn.querySelector('.font-display');
-        const descEl = btn.querySelector('.text-xs');
-        iconBox.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isTarget ? 'bg-jadex-cyan text-white' : 'bg-jadex-ice text-jadex-cyan'}`;
-        titleEl.className = `font-display font-bold text-sm ${isTarget ? 'text-white' : 'text-jadex-navy'}`;
-        descEl.className = `text-xs mt-1 leading-snug ${isTarget ? 'text-slate-300' : 'text-slate-500'}`;
+        if (btn.dataset.appFeat === featId) {
+          btn.classList.add('border-jadex-cyan', 'bg-jadex-ice/60', 'ring-2', 'ring-jadex-cyan/20');
+        } else {
+          btn.classList.remove('border-jadex-cyan', 'bg-jadex-ice/60', 'ring-2', 'ring-jadex-cyan/20');
+        }
       });
     }
 
     // ---------------------------------------------------------
-    // 4. DEMO MODAL, FORMS & TOAST NOTIFICATIONS
+    // 4. DEMO MODAL, FORM VALIDATION & TOAST NOTIFICATIONS
     // ---------------------------------------------------------
-    function openDemoModal(preselectService) {
+    function openDemoModal() {
       const modal = document.getElementById('demoModal');
-      if (preselectService) {
-        const select = document.getElementById('mService');
-        for (let opt of select.options) {
-          if (opt.value === preselectService) {
-            select.value = preselectService;
-            break;
-          }
-        }
-      }
+      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeDemoModal() {
       const modal = document.getElementById('demoModal');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function showToast(title, msg, isError = false) {
+    let toastTimeout;
+    function showToast(title, message, isError = false) {
       const toast = document.getElementById('toast');
       const icon = document.getElementById('toastIcon');
-      document.getElementById('toastTitle').textContent = title;
-      document.getElementById('toastMsg').textContent = msg;
+      const titleEl = document.getElementById('toastTitle');
+      const msgEl = document.getElementById('toastMsg');
+      if (!toast) return;
 
-      if (isError) {
-        icon.className = 'w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0';
-        icon.innerHTML = '<i class="fa-solid fa-exclamation"></i>';
-      } else {
-        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
-        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
-      }
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      icon.className = isError
+        ? 'w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0'
+        : 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
+      icon.innerHTML = isError ? '<i class="fa-solid fa-triangle-exclamation"></i>' : '<i class="fa-solid fa-check"></i>';
 
       toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
         toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
       }, 4000);
     }
 
-    function handleFormSubmit(formId, nameId, phoneId, emailId, closeModalOnSuccess = false) {
+    function handleFormSubmit(formId, nameId, phoneId, emailId, closeModalAfter = false) {
       const form = document.getElementById(formId);
+      if (!form) return;
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById(nameId).value.trim();
@@ -1516,54 +1664,275 @@
         const email = document.getElementById(emailId).value.trim();
 
         if (!name || !phone || !email || !email.includes('@')) {
-          showToast('Missing Information', 'Please fill in all required fields with a valid email.', true);
+          showToast('Missing Details', 'Please enter a valid name, phone number, and email.', true);
           return;
         }
 
         form.reset();
-        if (closeModalOnSuccess) closeDemoModal();
+        if (closeModalAfter) closeDemoModal();
         showToast('Demo Request Confirmed!', `Thank you, ${name}. Our JADEX team will contact you shortly.`);
       });
     }
 
     // ---------------------------------------------------------
-    // 5. MOBILE MENU, SCROLL REVEAL & ANIMATED COUNTERS
+    // 5. ANIMATION ENGINES: PRELOADER, CANVAS, TYPING, TILT, RIPPLE
+    // ---------------------------------------------------------
+    function initTypingHeadline() {
+      const el = document.getElementById('typingText');
+      if (!el) return;
+      const phrases = ['Smart Campuses', 'School ERP Systems', 'CCTV & Security', 'IT Infrastructure'];
+      let pIdx = 0;
+      let cIdx = phrases[0].length;
+      let deleting = true;
+
+      function tick() {
+        const current = phrases[pIdx];
+        if (deleting) {
+          cIdx--;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tick, 320);
+            return;
+          }
+          setTimeout(tick, 45);
+        } else {
+          cIdx++;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1800);
+            return;
+          }
+          setTimeout(tick, 75);
+        }
+      }
+      setTimeout(tick, 1800);
+    }
+
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const hero = document.getElementById('home');
+      if (!canvas || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+      let particles = [];
+      const mouse = { x: null, y: null };
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+        const count = Math.min(48, Math.max(18, Math.floor((w * h) / 22000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2 + 1.2
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      hero.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      hero.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          if (mouse.x !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              p.x -= dx * 0.012;
+              p.y -= dy * 0.012;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 150, 214, 0.35)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(10, 46, 122, ${(1 - d / 120) * 0.14})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function attachTiltEffect() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -8;
+          const ry = ((x / rect.width) - 0.5) * 8;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        };
+      });
+    }
+
+    function initButtonRipples() {
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ripple-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const circle = document.createElement('span');
+        const diameter = Math.max(rect.width, rect.height);
+        circle.style.width = `${diameter}px`;
+        circle.style.height = `${diameter}px`;
+        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+        circle.className = 'ripple-circle';
+        btn.style.position = 'relative';
+        btn.style.overflow = 'hidden';
+        btn.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+      });
+    }
+
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1400;
+      const startTime = performance.now();
+
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // ---------------------------------------------------------
+    // 6. INITIALIZATION, MOBILE MENU, SCROLL REVEAL & COUNTERS
     // ---------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
+      // Hide Splash Preloader after 0.8s
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) preloader.classList.add('preloader-hide');
+      }, 800);
+
+      // Dynamic Footer Year
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Render Interactive Sections
       switchHeroTab('erp');
       renderSolutions('all');
       renderAppFeatureHub();
+      initTypingHeadline();
+      initHeroCanvas();
+      attachTiltEffect();
+      initButtonRipples();
       handleFormSubmit('contactForm', 'cName', 'cPhone', 'cEmail', false);
       handleFormSubmit('modalDemoForm', 'mName', 'mPhone', 'mEmail', true);
 
       // Mobile Menu Toggle
-      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileMenu = document.getElementById('mobileMenu');
-      const mobileIcon = document.getElementById('mobileMenuIcon');
-
-      mobileBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        mobileIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          mobileIcon.className = 'fa-solid fa-bars text-lg';
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
         });
-      });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
 
-      // Close modals on backdrop click
+      // Close Modals on Backdrop Click or Escape
       ['solutionModal', 'demoModal'].forEach(id => {
-        document.getElementById(id).addEventListener('click', (e) => {
-          if (e.target.id === id) {
-            e.target.classList.add('hidden');
-            e.target.classList.remove('flex');
-          }
-        });
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+          });
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSolutionModal();
+          closeDemoModal();
+        }
       });
 
-      // IntersectionObserver for Scroll Reveal
+      // Scroll Progress Bar, Navbar Glass & Back-to-Top
+      const progressBar = document.getElementById('scrollProgressBar');
+      const navbar = document.getElementById('navbar');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progressBar) progressBar.style.width = `${progress}%`;
+
+        if (navbar) {
+          if (scrollTop > 30) {
+            navbar.classList.add('shadow-md', 'bg-white/95');
+          } else {
+            navbar.classList.remove('shadow-md', 'bg-white/95');
+          }
+        }
+
+        if (backToTopBtn) {
+          if (scrollTop > 400) {
+            backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          }
+        }
+      }, { passive: true });
+
+      // IntersectionObserver for Staggered Scroll Reveals
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -1573,34 +1942,32 @@
         });
       }, { threshold: 0.12 });
 
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+      // Animate Process Connecting Line when scrolled into view
+      const processSection = document.getElementById('process');
+      const processLine = document.getElementById('processProgressLine');
+      if (processSection && processLine) {
+        const processObserver = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            processLine.style.width = '100%';
+            processObserver.unobserve(processSection);
+          }
+        }, { threshold: 0.25 });
+        processObserver.observe(processSection);
+      }
 
       // IntersectionObserver for Animated Counters
-      let countersStarted = false;
       const metricsSection = document.getElementById('metrics');
-      const counterObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !countersStarted) {
-          countersStarted = true;
-          document.querySelectorAll('.counter').forEach(counter => {
-            const target = parseFloat(counter.dataset.target);
-            const decimals = parseInt(counter.dataset.decimals || '0', 10);
-            const duration = 1400;
-            const startTime = performance.now();
-
-            function updateCounter(now) {
-              const progress = Math.min((now - startTime) / duration, 1);
-              const eased = 1 - Math.pow(1 - progress, 3);
-              const current = target * eased;
-              counter.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
-              if (progress < 1) requestAnimationFrame(updateCounter);
-              else counter.textContent = decimals > 0 ? target.toFixed(decimals) : target;
-            }
-            requestAnimationFrame(updateCounter);
-          });
-        }
-      }, { threshold: 0.3 });
-
-      counterObserver.observe(metricsSection);
+      if (metricsSection) {
+        const counterObserver = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            metricsSection.querySelectorAll('.counter').forEach(animateCounter);
+            counterObserver.unobserve(metricsSection);
+          }
+        }, { threshold: 0.3 });
+        counterObserver.observe(metricsSection);
+      }
     });
   </script>
 </body>
